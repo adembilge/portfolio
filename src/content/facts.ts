@@ -1,7 +1,7 @@
 // Experience and skills reflect the supplied CV. Certifications reflect the LinkedIn profile.
 
-export type FigureId = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09';
-export type ChapterId = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI';
+export type FigureId = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08';
+export type ChapterId = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII';
 export type Month = `${number}-${string}`; // 'YYYY-MM'
 
 export const person = {
@@ -13,7 +13,6 @@ export const person = {
   coverIntro:
     'My name comes into focus as you scroll. So does my story, through the things I’ve built and the questions I’m still working on.',
   based: 'Milan, Italy',
-  studying: 'Politecnico di Milano',
   focus: 'AI engineering, intelligent systems & applied ML',
   statement: 'Complex systems. Clear thinking.',
   interest: 'I’m interested in the whole application, from how a model learns to how the software runs.',
@@ -73,7 +72,7 @@ export const roles: Role[] = [
       "Deployed the agent on AWS ECS and RDS with LangSmith tracing and CI/CD, maintaining 99.9% uptime.",
     ],
     stack: ['Python', 'LangChain', 'OpenAI API', 'RAG', 'PostgreSQL', 'pgvector', 'FastAPI', 'LangSmith', 'pytest', 'AWS ECS', 'RDS', 'CI/CD'],
-    figure: '07',
+    figure: '06',
   },
   {
     id: 'havelsan-swe',
@@ -167,48 +166,48 @@ export type Project = {
 };
 
 export const projectsIntro =
-  'Three projects in administrative guidance, document retrieval, and encrypted messaging.';
+  'Two projects in cited answers about Italian bureaucracy and searchable personal documents.';
 
 export const projects: Project[] = [
   {
     id: 'practicamia',
     name: 'PracticaMIA',
-    line: 'An AI assistant for navigating administrative procedures.',
+    line: 'Italian bureaucracy, answered from official sources.',
     description:
-      'PracticaMIA is designed to help people navigate Italian administrative procedures through an English–Italian workspace and an AI agent. Beginning with changes of registered residence in Milan, it brings questions, official guidance, documents, and case progress together in one place.',
-    overview: 'The intended experience starts with a simple description of a situation. The assistant will identify the information it needs, explain the relevant steps using reviewed official sources, and help prepare a case that the user can revisit and review before continuing to the official channel.',
+      'Ask about Italian bureaucracy in English or Italian and get an answer grounded in official pages, with a citation card for every source used. It covers 13 topics, from residence permits and citizenship to tax, health care and work, drawing on 25 official sources.',
+    overview: 'The answer comes from text crawled from official sites, not from the model’s memory. When the search finds nothing, the app says so and points to the responsible official portal. The live demo runs on free hosting, so the first load after a quiet spell takes about a minute.',
     sections: [
       {
-        title: 'Case guidance',
+        title: 'Agent workflow',
         body: [
-          'The AI agent will turn a resident’s goal into a saved case. It will ask focused questions, look up guidance, and update the next steps when an answer changes. Residents will be able to resume with their confirmed answers in place.',
+          'A LangGraph agent checks the language, routes the question to a topic and retrieves up to four passages. It can refine the search once, with at most two model calls per question. Answers stream to a React interface over server-sent events.',
         ],
       },
       {
-        title: 'Evidence behind the answer',
+        title: 'Hybrid retrieval',
         body: [
-          'Retrieval-augmented generation (RAG) will combine semantic and keyword search to find reviewed municipal guidance and cite specific versions of its sources. A separate rules engine will match approved requirements to the facts of each case.',
+          'Vector similarity through a pgvector HNSW index and Italian full-text search are merged with reciprocal rank fusion. Embeddings come from bge-m3 on Cloudflare Workers AI.',
         ],
       },
       {
-        title: 'Documents and preparation',
+        title: 'Citations you can check',
         body: [
-          'PracticaMIA will extract fields from supported documents for the resident to confirm and flag discrepancies against their answers. A checklist will track missing information and materials before the resident reviews the case and continues to the official submission channel.',
+          'Citations are validated against the passages that were actually retrieved, and URLs written by the model are stripped. A weekly GitHub Actions job recrawls the core sources.',
         ],
       },
       {
-        title: 'Architecture and evaluation',
+        title: 'Security & delivery',
         body: [
-          'The Next.js and TypeScript interface uses Auth0 for sign-in. A Python FastAPI backend verifies case ownership and accesses PostgreSQL through SQLAlchemy. LangChain and pgvector will support the AI workflow, with evaluation focused on retrieval quality, tool selection, and citation accuracy.',
+          'Supabase Auth and row level security protect accounts, with atomic daily quotas, rate limits and prompt injection tests. One Docker image ships the interface and the API, and CI runs tests, CodeQL and Trivy scans.',
         ],
       },
     ],
-    stack: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'LangChain', 'RAG', 'pgvector', 'Auth0', 'PostgreSQL', 'SQLAlchemy'],
+    stack: ['Python', 'FastAPI', 'LangGraph', 'Groq', 'RAG', 'pgvector', 'Supabase', 'React', 'TypeScript', 'Docker'],
     links: [
       { label: 'Repository', href: 'https://github.com/adembilge/PracticaMIA' },
-      { label: 'Visit PracticaMIA', href: 'https://practicamia.vercel.app' },
+      { label: 'Visit PracticaMIA', href: 'https://practicamia.onrender.com' },
     ],
-    figure: '09',
+    figure: '08',
   },
   {
     id: 'cognify',
@@ -248,38 +247,6 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'Django', 'Next.js', 'Celery', 'Transformers', 'Sentence-BERT', 'Docker', 'Prometheus'],
     links: [{ label: 'Repository', href: 'https://github.com/adembilge/Cognify' }],
-    figure: '06',
-  },
-  {
-    id: 'cryptme',
-    name: 'CryptMe',
-    line: 'A closer look at encrypted communication.',
-    description:
-      'A Java client-server messaging project exploring symmetric encryption, TCP sockets, and local encryption and decryption in a Swing desktop client.',
-    sections: [
-      {
-        title: 'Real-time messaging',
-        body: [
-          'CryptMe is a client-server messaging application built entirely in Java. Users register unique usernames, connect to a central server, and join a shared chat room.',
-          'TCP sockets carry encrypted payloads between connected clients. The server manages connections, message routing, and disconnects without reading plaintext.',
-        ],
-      },
-      {
-        title: 'Encryption in the client',
-        body: [
-          'The Swing GUI performs encryption and decryption locally. Users can switch at runtime between AES (128-bit) with a 16-byte initialization vector and DES (56-bit) with an 8-byte IV.',
-          'Selecting a method generates a fresh secret key and IV for the session and distributes them to participants.',
-        ],
-      },
-      {
-        title: 'Implementation notes',
-        body: [
-          'This learning project demonstrates symmetric cryptography in a multi-user chat. Its original implementation includes DES and a persistent log of generated session keys and IVs for auditability.',
-        ],
-      },
-    ],
-    stack: ['Java', 'AES', 'DES', 'Socket Programming', 'Swing GUI'],
-    links: [{ label: 'Repository', href: 'https://github.com/adembilge/CryptMe' }],
     figure: '05',
   },
 ];
@@ -331,7 +298,7 @@ export const sycoscience = {
     'My current Master’s thesis at Politecnico di Milano investigates whether a user’s preferred hypothesis can influence a data-science agent’s statistical choices and conclusions, even when the dataset stays the same.',
     'I’m developing a reproducible evaluation framework with controlled synthetic datasets, neutral and opposing prompts, and logged Python workflows. The aim is to distinguish valid differences in analysis from unsupported conclusions, selective data use, or methods chosen to support a desired answer.',
   ],
-  figure: '08' as FigureId,
+  figure: '07' as FigureId,
 };
 
 export type School = {
@@ -404,14 +371,14 @@ export const education: School[] = [
 
 /** Where each course visibly shows up later. Refs are figure ids or entry ids. */
 export const courseLinks: Record<string, string[]> = {
-  'Advanced AI Techniques': ['08'],
+  'Advanced AI Techniques': ['07'],
   'Computing Platforms for AI': ['04'],
-  'Engineering AI-Enabled Software Systems': ['07', '06'],
-  'Software Engineering 2': ['06', '07'],
-  'From LLMs to Agentic AI': ['07', '08'],
+  'Engineering AI-Enabled Software Systems': ['06', '05'],
+  'Software Engineering 2': ['05', '06'],
+  'From LLMs to Agentic AI': ['06', '07'],
   'Algorithms and Data Structures': ['03'],
-  'Software Engineering': ['06', '05'],
-  Databases: ['06', '07'],
+  'Software Engineering': ['05'],
+  Databases: ['05', '06'],
   'Deep Learning': ['01', '02'],
   'Machine Learning': ['03', '01'],
   'Computer Vision': ['02', '01'],
@@ -464,65 +431,63 @@ export const skillGroups = competencies.map(({ name, tools }) => ({ name, items:
  * Refs are figure ids ('04'), entry ids ('cert-linux') or a competency id ('§ai') when the site lists the skill without a specific project.
  */
 export const skillIndex: Record<string, string[]> = {
-  'AI Agents': ['07', '08', '09'],
-  Auth0: ['09'],
+  'AI Agents': ['06', '07', '08'],
   'Apache Kafka': ['04'],
   AWS: ['§ops'],
   Autoencoder: ['03'],
-  'AWS ECS': ['07'],
+  'AWS ECS': ['06'],
   'AWS Lambda': ['§ops'],
-  'Amazon RDS': ['07'],
+  'Amazon RDS': ['06'],
   'Amazon S3': ['§ops'],
   'Amazon Bedrock': ['§ops'],
   'Amazon SageMaker': ['§ops'],
-  AES: ['05'],
-  'CI/CD': ['07'],
-  Celery: ['06'],
+  'CI/CD': ['06'],
+  Celery: ['05'],
   Dask: ['04'],
-  DES: ['05'],
-  Django: ['06'],
+  Django: ['05'],
   'Dice loss': ['01'],
-  Docker: ['04', '06'],
+  Docker: ['04', '05', '08'],
   Elasticsearch: ['04'],
-  FastAPI: ['07', '09'],
+  FastAPI: ['06', '08'],
+  Go: ['oss-zanadir'],
   Git: ['§ops'],
   Grafana: ['04'],
   gRPC: ['04'],
   Helm: ['04'],
-  'Hybrid Search': ['07', '09'],
+  'Hybrid Search': ['06', '08'],
   I3D: ['02'],
   'Isolation Forest': ['03'],
-  Java: ['05'],
   Jenkins: ['§ops'],
   Kubernetes: ['04'],
-  LangChain: ['07', '09'],
-  LangSmith: ['07'],
-  'LLM Evaluation': ['07'],
+  JavaScript: ['oss-pstack-claude'],
+  LangChain: ['06'],
+  LangGraph: ['08'],
+  LangSmith: ['06'],
+  'LLM Evaluation': ['06'],
   Linux: ['04'],
-  LLMs: ['07', '08'],
-  MCP: ['cert-linux'],
-  'Next.js': ['06', '09'],
-  'OpenAI API': ['07'],
-  OpenCV: ['01', '06'],
+  LLMs: ['06', '07'],
+  MCP: ['cert-linux', 'oss-skillshield'],
+  'Next.js': ['05'],
+  'OpenAI API': ['06'],
+  OpenCV: ['01', '05'],
   Pandas: ['03'],
-  pgvector: ['07', '09'],
-  PostgreSQL: ['07', '04', '09'],
-  Prometheus: ['04', '06'],
-  pytest: ['07'],
-  Python: ['07', '04', '01', '03', '06', '09'],
+  pgvector: ['06', '08'],
+  PostgreSQL: ['06', '04', '08'],
+  Prometheus: ['04', '05'],
+  pytest: ['06'],
+  Python: ['06', '04', '01', '03', '05', '08', 'oss-skillshield'],
   PyTorch: ['01', '02', '03'],
-  RAG: ['07', '06', '09'],
-  Reranking: ['07'],
-  'REST APIs': ['07', '06'],
-  'Sentence-BERT': ['06'],
-  'Socket Programming': ['05'],
-  SQL: ['07', '04'],
-  SQLAlchemy: ['09'],
+  RAG: ['06', '05', '08'],
+  Reranking: ['06'],
+  React: ['08'],
+  'REST APIs': ['06', '05'],
+  'Sentence-BERT': ['05'],
+  SQL: ['06', '04'],
   'Super-resolution': ['02'],
-  'Swing GUI': ['05'],
-  'Tool Calling': ['07'],
-  Transformers: ['06'],
-  TypeScript: ['09'],
+  Supabase: ['08'],
+  'Tool Calling': ['06'],
+  Transformers: ['05'],
+  TypeScript: ['08', 'oss-claude-mem', 'oss-markpad', 'oss-bokuchi'],
   'U-Net': ['01'],
 };
 
@@ -604,6 +569,19 @@ export const certifications: {
   },
 ];
 
+export const contributionsIntro =
+  'Merged pull requests in the six most-starred open-source projects I’ve contributed to.';
+
+/** Stars as of December 2026. */
+export const contributions = [
+  { id: 'oss-claude-mem', repo: 'thedotmack/claude-mem', stars: '122k', language: 'TypeScript', merged: 1, body: 'Fixed skill selection on Windows, where a difference in path casing made configured opt-outs fail.' },
+  { id: 'oss-pstack-claude', repo: 'michael-denyer/pstack-claude', stars: '5.3k', language: 'JavaScript', merged: 2, body: 'Stopped the PR watcher from reading a commit as clean while a job was still queued.' },
+  { id: 'oss-markpad', repo: 'sftwrdotdev/Markpad', stars: '1.5k', language: 'TypeScript', merged: 1, body: 'Added a preview setting to turn off alternating table rows.' },
+  { id: 'oss-skillshield', repo: 'obielin/skillshield', stars: '330', language: 'Python', merged: 1, body: 'Extended security scanning to MCP server instructions, prompts and resources.' },
+  { id: 'oss-zanadir', repo: 'MustacheCase/zanadir', stars: '190', language: 'Go', merged: 2, body: 'Taught the CI/CD scanner to recognise Terraform, OpenTofu and PowerShell linters.' },
+  { id: 'oss-bokuchi', repo: 'Bokuchi-Editor/bokuchi', stars: '140', language: 'TypeScript', merged: 1, body: 'Removed the save prompt when closing an empty, unsaved tab.' },
+];
+
 export const contact = {
   source: 'https://github.com/adembilge/portfolio',
   heading: 'Let’s build what’s next.',
@@ -630,24 +608,25 @@ export type FigureMeta = {
 /** The weak signal each figure is about. */
 export const figures: FigureMeta[] = [
   { id: '01', title: 'Ridge', source: 'HAVELSAN · AFIS', chapter: 'II', year: 2022, entry: 'havelsan-mle', signal: 'a smudged fingerprint' },
-  { id: '02', title: 'Sixteen pixels', source: 'Tinysign', chapter: 'IV', year: 2024, entry: 'tinysign', signal: 'a sign in a 16-pixel video' },
+  { id: '02', title: 'Sixteen pixels', source: 'Tinysign', chapter: 'V', year: 2024, entry: 'tinysign', signal: 'a sign in a 16-pixel video' },
   { id: '03', title: 'The odd packet', source: 'ULAK · SD-WAN', chapter: 'II', year: 2020, entry: 'ulak', signal: 'one packet that does not belong' },
   { id: '04', title: '600 TB', source: 'HAVELSAN · EyeMiner', chapter: 'II', year: 2023, entry: 'havelsan-swe', signal: 'a haystack of video' },
   // Project years come from the GitHub repo creation dates; the site lists none.
-  { id: '05', title: 'Cipher', source: 'CryptMe', chapter: 'III', year: 2023, entry: 'cryptme', signal: 'a message the server cannot read' },
-  { id: '06', title: 'Vault', source: 'Cognify', chapter: 'III', year: 2026, entry: 'cognify', signal: 'a scanned page' },
-  { id: '07', title: 'You’re booked.', source: 'Entervia', chapter: 'II', year: 2025, entry: 'entervia', signal: 'a question that must end in a real booking' },
-  { id: '08', title: 'The leading question', source: 'Sycoscience', chapter: 'IV', year: 2026, entry: 'sycoscience', signal: 'a prompt that wants an answer' },
-  { id: '09', title: 'A move through Milan', source: 'PracticaMIA', chapter: 'III', year: 2026, entry: 'practicamia', signal: 'one answer that changes the route' },
+  { id: '05', title: 'Vault', source: 'Cognify', chapter: 'III', year: 2026, entry: 'cognify', signal: 'a scanned page' },
+  { id: '06', title: 'You’re booked.', source: 'Entervia', chapter: 'II', year: 2025, entry: 'entervia', signal: 'a question that must end in a real booking' },
+  { id: '07', title: 'The leading question', source: 'Sycoscience', chapter: 'V', year: 2026, entry: 'sycoscience', signal: 'a prompt that wants an answer' },
+  { id: '08', title: 'Cite or say so', source: 'PracticaMIA', chapter: 'III', year: 2026, entry: 'practicamia', signal: 'a question with an official answer somewhere' },
 ];
 
 export const chapters: { id: ChapterId; title: string; subject: string; anchor: string }[] = [
   { id: 'I', title: 'The Author', subject: 'About', anchor: 'author' },
   { id: 'II', title: 'Field Work', subject: 'Experience', anchor: 'field-work' },
   { id: 'III', title: 'Specimens', subject: 'Projects', anchor: 'specimens' },
-  { id: 'IV', title: 'Publications', subject: 'Research', anchor: 'publications' },
-  { id: 'V', title: 'Schooling', subject: 'Education', anchor: 'schooling' },
-  { id: 'VI', title: 'Index', subject: 'Skills, languages, certifications', anchor: 'index' },
+  { id: 'IV', title: 'Marginalia', subject: 'Open Source', anchor: 'open-source' },
+  { id: 'V', title: 'Publications', subject: 'Research', anchor: 'publications' },
+  { id: 'VI', title: 'Schooling', subject: 'Education', anchor: 'schooling' },
+  { id: 'VII', title: 'Instruments', subject: 'Skills', anchor: 'skills' },
+  { id: 'VIII', title: 'Further Study', subject: 'Certifications', anchor: 'certifications' },
 ];
 
 export const figureById = Object.fromEntries(figures.map((f) => [f.id, f])) as Record<FigureId, FigureMeta>;

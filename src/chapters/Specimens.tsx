@@ -3,8 +3,7 @@ import { lazy, type ReactNode } from 'react';
 import { projects, projectsIntro, type Project } from '../content/facts';
 import { Chapter, Ext, Figure, Stack } from '../components/Shells';
 const Pipeline = lazy(() => import('../instruments/Pipeline').then((module) => ({ default: module.Pipeline })));
-const Cipher = lazy(() => import('../instruments/Cipher').then((module) => ({ default: module.Cipher })));
-const MilanCase = lazy(() => import('../instruments/MilanCase').then((module) => ({ default: module.MilanCase })));
+const CitedAnswer = lazy(() => import('../instruments/CitedAnswer').then((module) => ({ default: module.CitedAnswer })));
 
 function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure: ReactNode }) {
   return (
@@ -47,15 +46,15 @@ function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure:
 }
 
 export function Specimens() {
-  const [practicamia, cognify, cryptme] = projects;
+  const [practicamia, cognify] = projects;
   return (
     <Chapter id="specimens" numeral="III" title="Specimens" subject="Projects" intro={projectsIntro}>
       <ProjectEntry
         p={practicamia}
         index={0}
         figure={
-          <Figure id={practicamia.figure} caption="Answer five questions to trace a sample move through Milan. Revisit an earlier stop and change an answer to see how the case is recalculated. The route is a schematic of the workflow.">
-            {() => <MilanCase />}
+          <Figure id={practicamia.figure} caption="Pick a question and follow it through the agent: language check, topic routing, hybrid search, then an answer whose citations are checked. The runs are scripted samples of the workflow.">
+            {() => <CitedAnswer />}
           </Figure>
         }
       />
@@ -63,17 +62,8 @@ export function Specimens() {
         p={cognify}
         index={1}
         figure={
-          <Figure id="06" caption={<>Upload → OCR → Summarize → Classify → Embed → Completed, then retrieval by meaning. In Cognify this runs on Celery workers with Tesseract, DistilBART, a zero-shot MNLI classifier and Sentence-BERT; here it is re-drawn so you can watch it.</>}>
+          <Figure id="05" caption={<>Upload → OCR → Summarize → Classify → Embed → Completed, then retrieval by meaning. In Cognify this runs on Celery workers with Tesseract, DistilBART, a zero-shot MNLI classifier and Sentence-BERT; here it is re-drawn so you can watch it.</>}>
             {() => <Pipeline />}
-          </Figure>
-        }
-      />
-      <ProjectEntry
-        p={cryptme}
-        index={2}
-        figure={
-          <Figure id="05" caption={<>The server manages connections and routing without ever holding plaintext. Type anything: it is encrypted on this page before it moves.</>}>
-            {() => <Cipher />}
           </Figure>
         }
       />

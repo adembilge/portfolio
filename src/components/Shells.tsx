@@ -119,6 +119,13 @@ export function FigLink({ id }: { id: string }) {
       </a>
     );
   }
+  if (id.startsWith('oss-')) {
+    return (
+      <a className="figlink figlink--sec" href={`#${id}`} aria-label={`Open-source contribution to ${id.slice(4)}`}>
+        oss
+      </a>
+    );
+  }
   return (
     <a className="figlink figlink--sec" href={`#${id}`} aria-label="Certification">
       cert

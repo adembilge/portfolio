@@ -75,7 +75,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Keyboard: 0 cover, 1–6 chapters, J/K next/previous entry, C cv.
+  // Keyboard: 0 cover, 1–8 chapters, J/K next/previous entry, C cv.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -86,7 +86,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       if (cv || sheet) return;
       if (k === '0') return go('cover');
       const n = Number(k);
-      if (n >= 1 && n <= 6) return go(chapters[n - 1].anchor);
+      if (n >= 1 && n <= chapters.length) return go(chapters[n - 1].anchor);
       if (k === 'j' || k === 'k') {
         const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-stop]'));
         const y = 80;

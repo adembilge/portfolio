@@ -2,6 +2,7 @@ import {
   about,
   certifications,
   contact,
+  contributions,
   education,
   experienceIntro,
   fmtMonth,
@@ -89,6 +90,15 @@ export function CvView() {
             {p.overview && <p>{p.overview}</p>}
             <p className="cv__meta">{p.stack.join(', ')}</p>
           </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Open source</h2>
+        {contributions.map((c) => (
+          <p key={c.id}>
+            <b>{c.repo}</b> — {c.body}
+          </p>
         ))}
       </section>
 

@@ -6,7 +6,7 @@ import { Constellation } from '../components/Constellation';
 
 export function Schooling() {
   return (
-    <Chapter id="schooling" numeral="V" title="Schooling" subject="Education" intro={educationIntro}>
+    <Chapter id="schooling" numeral="VI" title="Schooling" subject="Education" intro={educationIntro}>
       <RouteLine />
       <div className="schools">
         {education.map((e, i) => (

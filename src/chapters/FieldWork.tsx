@@ -18,7 +18,7 @@ export function FieldWork() {
       <RoleEntry
         role={byId.entervia}
         figure={
-          <Figure id="07">
+          <Figure id="06">
             {() => <Receipt />}
           </Figure>
         }

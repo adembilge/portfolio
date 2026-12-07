@@ -1,33 +1,14 @@
 import { Resolve } from '../components/Live';
-import { certifications, certificationsIntro, competencies, competencyIntro, languages, skillIndex } from '../content/facts';
-import { Chapter, Ext, FigLink } from '../components/Shells';
-import { Seal } from '../components/Seal';
+import { competencies, competencyIntro, languages, skillIndex } from '../content/facts';
+import { Chapter, FigLink } from '../components/Shells';
 
 const GREETING: Record<string, string> = { Turkish: 'Merhaba', English: 'Hello', Italian: 'Ciao' };
 
 const terms = Object.keys(skillIndex).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 const letters = Array.from(new Set(terms.map((t) => t[0].toUpperCase())));
-const featured = certifications.find((c) => c.featured)!;
-const gallery = certifications.filter((c) => !c.featured);
-
-function CredentialCard({ credential: c }: { credential: (typeof certifications)[number] }) {
+export function Instruments() {
   return (
-    <article id={c.id} className={`cert${c.featured ? ' cert--featured' : ''}`} aria-labelledby={`${c.id}-h`}>
-      <Seal seed={c.href} text={`${c.issuer.toUpperCase()} · ${c.date.toUpperCase()} · `} />
-      <div className="cert__copy">
-        {c.featured && <p className="mono cert__feat">Featured</p>}
-        <p className="mono cert__issuer">{c.issuer} · Issued {c.date}</p>
-        <h4 id={`${c.id}-h`}><Resolve text={c.title} onView /></h4>
-        {c.body && <p>{c.body}</p>}
-        <Ext href={c.href}>View credential</Ext>
-      </div>
-    </article>
-  );
-}
-
-export function Index() {
-  return (
-    <Chapter id="index" numeral="VI" title="Index" subject="Skills, languages, certifications" intro={competencyIntro}>
+    <Chapter id="skills" numeral="VII" title="Instruments" subject="Skills" intro={competencyIntro}>
       <div className="competencies" data-signal>
         {competencies.map((c, i) => (
           <section key={c.id} id={`comp-${c.id}`} className="competency" aria-labelledby={`comp-${c.id}-h`}>
@@ -41,7 +22,7 @@ export function Index() {
 
       <section className="az" aria-labelledby="az-h" data-signal data-stop id="index-of-terms">
         <h3 id="az-h" className="az__title">
-          <Resolve text="Index of terms" onView /> <span className="mono">numbers link to figures for the related work</span>
+          <Resolve text="Index of terms" onView /> <span className="mono">numbers link to figures, oss to open-source work</span>
         </h3>
         <div className="az__cols">
           {letters.map((L) => (
@@ -87,17 +68,6 @@ export function Index() {
             </div>
           </div>
         ))}
-      </section>
-
-      <section className="certs" aria-labelledby="certs-h" data-signal data-stop id="certifications">
-        <h3 id="certs-h" className="sub-h"><Resolve text="Certifications" onView /></h3>
-        <p className="certs__intro">{certificationsIntro}</p>
-        <CredentialCard credential={featured} />
-        <ul className="certs__gallery" aria-label="More certifications">
-          {gallery.map((credential) => (
-            <li key={credential.id}><CredentialCard credential={credential} /></li>
-          ))}
-        </ul>
       </section>
     </Chapter>
   );

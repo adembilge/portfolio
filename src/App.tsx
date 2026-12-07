@@ -10,7 +10,9 @@ import { FieldWork } from './chapters/FieldWork';
 import { Specimens } from './chapters/Specimens';
 import { Publications } from './chapters/Publications';
 import { Schooling } from './chapters/Schooling';
-import { Index } from './chapters/Index';
+import { Instruments } from './chapters/Instruments';
+import { Marginalia } from './chapters/Marginalia';
+import { FurtherStudy } from './chapters/FurtherStudy';
 import { Transmit } from './chapters/Transmit';
 
 function Page() {
@@ -23,7 +25,9 @@ function Page() {
       '#specimens .chapter__intro, #specimens .project__line, #specimens .project__desc, #specimens .project__section p, #specimens .figure__caption',
       '#publications .chapter__intro, #publications .paper__blurb, #publications .paper__abstract, #publications .paper--thesis .paper__offprint > p:not([class]), #publications .paper__highlights li, #publications .figure__caption',
       '#schooling .chapter__intro, #schooling .school__body',
-      '#index .chapter__intro, #index .competency > p:not(.mono), #index .certs__intro, #index .cert__copy > p:not(.mono), #index .lang__meta details p',
+      '#open-source .chapter__intro, #open-source .oss__item > p:not(.mono)',
+      '#skills .chapter__intro, #skills .competency > p:not(.mono), #skills .lang__meta details p',
+      '#certifications .chapter__intro, #certifications .cert__copy > p:not(.mono)',
     ];
     const nodes = document.querySelectorAll(selectors.join(','));
     const observer = new IntersectionObserver((entries) => {
@@ -49,9 +53,11 @@ function Page() {
           <Author />
           <FieldWork />
           <Specimens />
+          <Marginalia />
           <Publications />
           <Schooling />
-          <Index />
+          <Instruments />
+          <FurtherStudy />
         </div>
         <Transmit />
       </main>

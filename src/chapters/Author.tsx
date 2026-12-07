@@ -18,12 +18,12 @@ export function Cover() {
         {person.name} — {role}
       </h1>
       <div className="cover__art"><RidgeName /></div>
-      <p className="cover__kicker tag">Weak Signals · an interactive field guide · six chapters, nine figures</p>
+      <p className="cover__kicker tag">Weak Signals</p>
       <div className="cover__side">
         <img className="cover__portrait" src={`${import.meta.env.BASE_URL}adem-bilge-portrait.jpg`} alt={`Portrait of ${person.short}`} width={1254} height={1254} decoding="async" />
         <div className="cover__foot">
           <p className="cover__role" aria-hidden="true"><Resolve text={role} /></p>
-          <p className="cover__where">{person.based} · {person.studying}</p>
+          <p className="cover__where">{person.based}</p>
           <p className="cover__tagline">{person.coverIntro}</p>
           <div className="cover__actions">
             <button className="cover__cue mono" onClick={() => go('author')}>scroll to resolve ↓</button>

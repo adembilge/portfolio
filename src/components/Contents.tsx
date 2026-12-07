@@ -66,8 +66,7 @@ export function Contents({ backgroundsPaused, toggleBackgrounds }: {
                   aria-current={active === c.anchor ? 'true' : undefined}
                   onClick={(e) => (e.preventDefault(), jump(c.anchor))}
                 >
-                  <span className="rail__num">{i + 1}</span> {c.title}
-                  <span className="rail__subject">{c.subject}</span>
+                  <span className="rail__num">{i + 1}</span> {c.subject}
                 </a>
                 <span className="rail__figs">
                   {figures
@@ -82,8 +81,7 @@ export function Contents({ backgroundsPaused, toggleBackgrounds }: {
             ))}
             <li>
               <a href="#transmit" className={active === 'transmit' ? 'is-active' : ''} onClick={(e) => (e.preventDefault(), jump('transmit'))}>
-                <span className="rail__num">→</span> Transmit
-                <span className="rail__subject">Contact</span>
+                <span className="rail__num">→</span> Contact
               </a>
             </li>
           </ol>

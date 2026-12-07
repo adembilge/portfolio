@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { avgPathLength, isolate, type Pt } from './iforest';
 import { iou } from './iou';
-import { decrypt, encrypt, newIv, newKey } from './cipher';
 import { gauss, rng } from './rng';
 
 describe('isolation forest', () => {
@@ -28,17 +27,5 @@ describe('iou', () => {
     expect(iou([1, 1, 0, 0], [1, 0, 1, 0])).toBeCloseTo(1 / 3);
     expect(iou([1, 1], [1, 1])).toBe(1);
     expect(iou([0, 0], [0, 0])).toBe(0);
-  });
-});
-
-describe('cipher', () => {
-  it('round-trips AES-128-CBC and never emits plaintext', async () => {
-    const { key, hex } = await newKey();
-    expect(hex).toHaveLength(32);
-    const iv = newIv();
-    const msg = 'You’re booked. Ciao!';
-    const ct = await encrypt(key, iv, msg);
-    expect(new TextDecoder().decode(ct)).not.toContain('booked');
-    expect(await decrypt(key, iv, new Uint8Array(ct))).toBe(msg);
   });
 });

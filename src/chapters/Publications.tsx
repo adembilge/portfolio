@@ -27,7 +27,7 @@ function CopyDoi() {
 
 export function Publications() {
   return (
-    <Chapter id="publications" numeral="IV" title="Publications" subject="Research" intro={researchIntro}>
+    <Chapter id="publications" numeral="V" title="Publications" subject="Research" intro={researchIntro}>
       <article id="tinysign" className="paper" data-signal data-stop aria-labelledby="tinysign-h">
         <div className="paper__offprint">
           <p className="paper__journal mono">
@@ -82,7 +82,7 @@ export function Publications() {
           ))}
         </div>
         <div className="paper__figure">
-          <Figure id="08" caption={<>A data-science agent can reach the answer it was nudged toward without inventing a single number, just by choosing which rows count. Sycoscience builds a reproducible framework to tell valid differences in analysis apart from this.</>}>
+          <Figure id="07" caption={<>A data-science agent can reach the answer it was nudged toward without inventing a single number, just by choosing which rows count. Sycoscience builds a reproducible framework to tell valid differences in analysis apart from this.</>}>
             {() => <LeadingQuestion />}
           </Figure>
         </div>
