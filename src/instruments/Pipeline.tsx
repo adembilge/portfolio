@@ -242,7 +242,6 @@ export function Pipeline() {
             <p className="muted mono">Hover or tab to a point. Cosine similarity only cares about direction, so neighbours share an angle, not a distance.</p>
           )}
         </div>
-        <p className="note">Sample documents · toy 2D embeddings · scores illustrative</p>
       </div>
     </div>
   );

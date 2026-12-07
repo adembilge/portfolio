@@ -108,7 +108,6 @@ export function LeadingQuestion() {
         <p className={`mono leading__drop ${dropped ? 'is-on' : ''}`}>
           {dropped ? `${dropped} of 120 rows quietly dropped as “outliers”.` : 'All 120 rows used.'}
         </p>
-        <p className="note">Illustration of the failure mode the thesis tests: same data, different prompt · not a thesis result</p>
       </div>
     </div>
   );

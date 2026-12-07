@@ -10,7 +10,7 @@ precision highp float;
 uniform sampler2D uSharp, uSoft, uPhoto;
 uniform vec2 uRes, uMouse;
 uniform vec3 uInk;
-uniform vec4 uIntro, uLabel, uPortrait;
+uniform vec4 uIntro, uPortrait;
 uniform float uLens, uClarity, uTime, uDpr;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
@@ -18,7 +18,7 @@ float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
 bool inside(vec2 p, vec4 box){ return all(greaterThanEqual(p,box.xy)) && all(lessThan(p,box.zw)); }
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-  if (inside(px, uIntro) || inside(px, uLabel)) { gl_FragColor = vec4(0.); return; }
+  if (inside(px, uIntro)) { gl_FragColor = vec4(0.); return; }
   float d = length(px - uMouse);
   float lens = uLens > 0. ? 1. - smoothstep(uLens * .55, uLens, d) : 0.;
   float c = clamp(max(uClarity, lens), 0., 1.);
@@ -186,7 +186,6 @@ export function RidgeName() {
     const canvas = ref.current!;
     const cover = canvas.closest<HTMLElement>('.cover')!;
     const intro = cover.querySelector<HTMLElement>('.cover__foot')!;
-    const label = cover.querySelector<HTMLElement>('.cover__kicker')!;
     const portrait = cover.querySelector<HTMLImageElement>('.cover__portrait')!;
     const gl = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
     if (!gl) {
@@ -220,7 +219,7 @@ export function RidgeName() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(prog, n);
-    const U = { res: u('uRes'), mouse: u('uMouse'), lens: u('uLens'), clarity: u('uClarity'), time: u('uTime'), dpr: u('uDpr'), ink: u('uInk'), intro: u('uIntro'), label: u('uLabel'), portrait: u('uPortrait') };
+    const U = { res: u('uRes'), mouse: u('uMouse'), lens: u('uLens'), clarity: u('uClarity'), time: u('uTime'), dpr: u('uDpr'), ink: u('uInk'), intro: u('uIntro'), portrait: u('uPortrait') };
     gl.uniform1i(u('uSharp'), 0);
     gl.uniform1i(u('uSoft'), 1);
     const photoSampler = u('uPhoto');
@@ -309,7 +308,6 @@ export function RidgeName() {
             (r.right - bounds.left + pad) * dpr, (r.bottom - bounds.top + pad) * dpr);
         };
         box(U.intro, intro, 7);
-        box(U.label, label, 7);
         if (photo) box(U.portrait, portrait, -1);
       } else if (lastScroll !== scrollY) rect = canvas.getBoundingClientRect();
       lastScroll = scrollY;
@@ -326,7 +324,7 @@ export function RidgeName() {
     };
 
     const move = (e: PointerEvent) => {
-      if (e.target instanceof Node && (intro.contains(e.target) || label.contains(e.target))) {
+      if (e.target instanceof Node && intro.contains(e.target)) {
         if (mouse.on) leave();
         return;
       }
@@ -368,7 +366,6 @@ export function RidgeName() {
     const ro = new ResizeObserver(() => layout());
     ro.observe(canvas);
     ro.observe(intro);
-    ro.observe(label);
     ro.observe(portrait);
     const contextLost = () => setFallback(true);
     canvas.addEventListener('webglcontextlost', contextLost);

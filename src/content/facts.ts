@@ -11,7 +11,7 @@ export const person = {
   tagline:
     'I build intelligent applications by combining machine learning and AI agents with experience in software engineering.',
   coverIntro:
-    'My name comes into focus as you scroll. So does my story, through the things I’ve built and the questions I’m still working on.',
+    'I build AI agents and the software around them, from the model and its retrieval to the API and the deployment.',
   based: 'Milan, Italy',
   focus: 'AI engineering, intelligent systems & applied ML',
   statement: 'Complex systems. Clear thinking.',
@@ -58,7 +58,7 @@ export const roles: Role[] = [
     context: 'Early-stage startup',
     location: 'Milan, Italy',
     url: 'https://www.entervia.com.tr/',
-    lede: "A Telegram support agent that resolved 50% of support queries and reached 96% retrieval accuracy.",
+    lede: 'A Telegram support agent that answered questions, checked bookings and payments, and sent invitations.',
     summary: [
       '“Did my payment go through?” is a short question with a lot behind it. At Entervia, the Telegram agent had to find the right session or FAQ, then check the payment before it could answer. I built that path with LangChain and the OpenAI API. Hybrid search in pgvector found likely matches, reranking put the best ones first, and FastAPI tools handled booking checks, payment verification, and secure invitations.',
       'I used LangSmith and pytest to check retrieval accuracy, tool calls, and failure handling across 87 cases. If a case went wrong, I could see where the agent had lost the thread. The suite reached a 94% pass rate.',
@@ -71,7 +71,7 @@ export const roles: Role[] = [
       "Evaluated RAG accuracy, tool calls, and failure handling on 87 cases with LangSmith and pytest, achieving a 94% pass rate.",
       "Deployed the agent on AWS ECS and RDS with LangSmith tracing and CI/CD, maintaining 99.9% uptime.",
     ],
-    stack: ['Python', 'LangChain', 'OpenAI API', 'RAG', 'PostgreSQL', 'pgvector', 'FastAPI', 'LangSmith', 'pytest', 'AWS ECS', 'RDS', 'CI/CD'],
+    stack: ['Python', 'LangChain', 'OpenAI API', 'pgvector', 'FastAPI', 'AWS ECS', 'RAG', 'PostgreSQL', 'LangSmith', 'pytest', 'RDS', 'CI/CD'],
     figure: '06',
   },
   {
@@ -84,7 +84,7 @@ export const roles: Role[] = [
     context: 'Defense & IT — EyeMiner video analytics platform',
     location: 'Ankara, Turkey',
     url: 'https://www.havelsan.com/en/products/eyeminer-video-analytic-system-iot',
-    lede: "Video analytics across 600+ TB of data, with 400+ Dask workers and 300K+ requests a day.",
+    lede: 'The distributed backend of a video analytics platform, from processing and queues to deployment and monitoring.',
     summary: [
       'At HAVELSAN, I worked on EyeMiner, where the video archive ran to more than 600 TB. I split the analytics workload across 400+ Dask workers on Linux so it could run in parallel. The Docker services went out as Helm charts to a Kubernetes cluster of more than 300 nodes.',
       'A request could pass through a Kafka queue and one of five Python gRPC services, with its metadata in PostgreSQL. At 300K+ requests a day, figuring out where a job had stalled was part of keeping the system running. I used Prometheus and Grafana to see how the system was behaving, and Elasticsearch and diagnostic tools to look into individual problems.',
@@ -97,7 +97,7 @@ export const roles: Role[] = [
       "Implemented Kafka queues and partitions for parallel video analytics, handling 300K+ requests a day.",
       "Deployed Prometheus, Grafana, and Elasticsearch on cluster nodes and built monitoring and diagnostic tools.",
     ],
-    stack: ['Python', 'Dask', 'Linux', 'Docker', 'Helm', 'Kubernetes', 'gRPC', 'PostgreSQL', 'Apache Kafka', 'Prometheus', 'Grafana', 'Elasticsearch'],
+    stack: ['Python', 'Dask', 'Kubernetes', 'Apache Kafka', 'gRPC', 'Docker', 'Linux', 'Helm', 'PostgreSQL', 'Prometheus', 'Grafana', 'Elasticsearch'],
     figure: '04',
   },
   {
@@ -110,7 +110,7 @@ export const roles: Role[] = [
     context: 'AFIS fingerprint recognition system',
     location: 'Ankara, Turkey',
     url: 'https://www.havelsan.com/en/solutions/security-systems/ministry-interior-fingerprint-recognition-system-afis',
-    lede: "Fingerprint segmentation at 86% IoU on a dataset of more than 10,000 clean and latent prints.",
+    lede: 'Teaching a model to find where a fingerprint ends, even on a faint latent print.',
     summary: [
       'On a clean fingerprint, the ridges are easy to pick out. On a faint latent print, even deciding where the fingerprint ends can be hard. I worked with more than 10,000 clean and latent prints at HAVELSAN, using OpenCV morphology to isolate the fingerprint regions and setting aside difficult examples to include in training.',
       'I compared five PyTorch segmentation architectures on how closely their masks matched the reference masks. U-Net came out ahead at 82% IoU. That gave me a model to work with. Fine-tuning it with a pretrained encoder, Dice loss, and data augmentation brought the score to 86%.',
@@ -145,7 +145,7 @@ export const roles: Role[] = [
       'Built Pandas pipelines to clean logs and extract packet counts, byte rates, and flow durations for training.',
       'Evaluated the autoencoder with precision, recall, and F1, then analyzed false positives to improve detection.',
     ],
-    stack: ['Python', 'PyTorch', 'Autoencoder', 'Pandas', 'Feature engineering', 'Precision', 'Recall', 'F1'],
+    stack: ['Python', 'PyTorch', 'Autoencoder', 'Pandas', 'Feature engineering'],
     figure: '03',
   },
 ];
@@ -202,7 +202,7 @@ export const projects: Project[] = [
         ],
       },
     ],
-    stack: ['Python', 'FastAPI', 'LangGraph', 'Groq', 'RAG', 'pgvector', 'Supabase', 'React', 'TypeScript', 'Docker'],
+    stack: ['Python', 'FastAPI', 'LangGraph', 'pgvector', 'Supabase', 'React', 'Groq', 'RAG', 'TypeScript', 'Docker'],
     links: [
       { label: 'Repository', href: 'https://github.com/adembilge/PracticaMIA' },
       { label: 'Visit PracticaMIA', href: 'https://practicamia.onrender.com' },
@@ -329,6 +329,7 @@ export const education: School[] = [
     body: [
       'My Master’s at Politecnico di Milano brings together advanced AI techniques and the engineering behind applications that use them. I’m particularly interested in language models that can retrieve information and act through software tools.',
       'Computing Platforms for AI and Software Engineering 2 connect that work to questions I’ve run into on the job, from where a workload runs to how a service is built and maintained.',
+      'My thesis, Sycoscience, asks whether a user’s preferred hypothesis can sway the statistical choices and conclusions of a data-science agent when the data stays the same. I’m building a reproducible evaluation framework to test it, and I expect to finish in April 2027.',
     ],
     coursework: [
       'Advanced AI Techniques',
@@ -397,7 +398,7 @@ export const route = [
 export const competencies = [
   {
     id: 'ai',
-    name: 'Generative & Agentic AI',
+    name: 'Agentic AI',
     body: 'I build agents that retrieve information, call backend tools, and answer support questions. I evaluate retrieval, tool calls, and failure handling.',
     tools: ['LLMs', 'RAG', 'Tool Calling', 'LangChain', 'LangSmith', 'LLM Evaluation', 'MCP', 'pgvector', 'OpenAI API'],
   },

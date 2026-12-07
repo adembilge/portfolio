@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { contact, person } from '../content/facts';
 import { Ext } from '../components/Shells';
 import { Resolve } from '../components/Live';
@@ -24,6 +24,10 @@ function Waveform({ text }: { text: string }) {
   );
 }
 
+// The full stop is set apart so it can blink; it stays with the last word when the line wraps.
+const words = contact.heading.replace(/\.$/, '').split(' ');
+const lastWord = words.pop()!;
+
 export function Transmit() {
   const [name, setName] = useState('');
   const [from, setFrom] = useState('');
@@ -34,51 +38,61 @@ export function Transmit() {
 
   return (
     <section id="transmit" className="transmit" aria-labelledby="transmit-h" data-stop>
-      <div className="transmit__head" data-signal>
-        <p className="tag">Transmit</p>
-        <h2 id="transmit-h" className="transmit__title"><Resolve text={contact.heading} onView /></h2>
-        <p className="transmit__lede">{contact.lede}</p>
-        <ul className="transmit__emails">
-          {contact.emails.map((e) => (
-            <li key={e}>
-              <a className="link" href={`mailto:${e}`}>
-                {e}
-              </a>
+      <div className="transmit__main">
+        <div className="transmit__head" data-signal>
+          <h2 id="transmit-h" className="transmit__title">
+            {words.map((word) => (
+              <Fragment key={word}>
+                <Resolve text={word} onView />{' '}
+              </Fragment>
+            ))}
+            <span className="transmit__end">
+              <Resolve text={lastWord} onView />
+              <span className="transmit__dot">.</span>
+            </span>
+          </h2>
+          <p className="transmit__lede">{contact.lede}</p>
+          <ul className="transmit__emails">
+            {contact.emails.map((e) => (
+              <li key={e}>
+                <a className="link" href={`mailto:${e}`}>
+                  {e}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="transmit__links">
+            {contact.links.map((l) => (
+              <li key={l.href}>
+                <Ext href={l.href}>{l.label}</Ext>
+              </li>
+            ))}
+            <li>
+              <Ext href={contact.cv}>1-page CV (PDF)</Ext>
             </li>
-          ))}
-        </ul>
-        <ul className="transmit__links">
-          {contact.links.map((l) => (
-            <li key={l.href}>
-              <Ext href={l.href}>{l.label}</Ext>
-            </li>
-          ))}
-          <li>
-            <Ext href={contact.cv}>1-page CV (PDF)</Ext>
-          </li>
-        </ul>
-      </div>
-      <form className="composer" onSubmit={(e) => (e.preventDefault(), (location.href = href))}>
-        <p className="tag">Prefer to write here? Compose, then open it in your email app.</p>
-        <div className="composer__row">
-          <label>
-            <span className="mono">Your name</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-          </label>
-          <label>
-            <span className="mono">Email address</span>
-            <input type="email" value={from} onChange={(e) => setFrom(e.target.value)} autoComplete="email" />
-          </label>
+          </ul>
         </div>
-        <label>
-          <span className="mono">Message</span>
-          <textarea rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} />
-        </label>
-        <Waveform text={msg} />
-        <button className="btn" type="submit" disabled={!msg.trim()}>
-          Open email app ↗
-        </button>
-      </form>
+        <form className="composer" aria-label="Write a message" onSubmit={(e) => (e.preventDefault(), (location.href = href))}>
+          <div className="composer__row">
+            <label>
+              <span className="mono">Your name</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+            </label>
+            <label>
+              <span className="mono">Email address</span>
+              <input type="email" value={from} onChange={(e) => setFrom(e.target.value)} autoComplete="email" />
+            </label>
+          </div>
+          <label className="composer__message">
+            <span className="mono">Message</span>
+            <textarea rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          </label>
+          <Waveform text={msg} />
+          <button className="btn" type="submit" disabled={!msg.trim()}>
+            Open email app ↗
+          </button>
+        </form>
+      </div>
       <footer className="colophon mono">
         <p>Developed by {person.name}</p>
         <Ext href={contact.source}>View source code</Ext>

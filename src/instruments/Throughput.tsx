@@ -152,7 +152,6 @@ export function Throughput({ visible }: { visible: boolean }) {
           <span>simulated requests since you arrived, using 300K/day (≈{EYEMINER_PER_SEC.toFixed(2)} per second). Each white square is one.</span>
         </div>
       </div>
-      <p className="note">Per-worker share is 600 TB ÷ 400 if split evenly · partition and lane counts are illustrative</p>
     </div>
   );
 }

@@ -1,6 +1,5 @@
-import { Resolve } from '../components/Live';
 import { education, educationIntro, fmtMonth } from '../content/facts';
-import { Chapter, Ext } from '../components/Shells';
+import { Chapter, TitleLink } from '../components/Shells';
 import { RouteLine } from '../components/RouteLine';
 import { Constellation } from '../components/Constellation';
 
@@ -15,7 +14,7 @@ export function Schooling() {
               {fmtMonth(e.start)} — {fmtMonth(e.end)} · {e.city}
             </p>
             <h3 id={`${e.id}-h`} className="school__name">
-              <Resolve text={e.name} onView />
+              <TitleLink href={e.url}>{e.name}</TitleLink>
             </h3>
             <p className="school__degree">{e.degree}</p>
             {e.detail && <p className="school__detail mono">{e.detail}</p>}
@@ -24,10 +23,14 @@ export function Schooling() {
                 {b}
               </p>
             ))}
-            <p className="school__courses mono">
-              <span>Coursework</span> {e.coursework.join(' · ')}
-            </p>
-            <Ext href={e.url}>{e.name.split(' ')[0]} website</Ext>
+            <div className="school__courses mono">
+              <p>Coursework</p>
+              <ul>
+                {e.coursework.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>

@@ -1,22 +1,38 @@
-import { Resolve } from '../components/Live';
 import { certifications, certificationsIntro } from '../content/facts';
-import { Chapter, Ext } from '../components/Shells';
+import { Chapter, TitleLink } from '../components/Shells';
 import { Seal } from '../components/Seal';
 
 const featured = certifications.find((c) => c.featured)!;
 const gallery = certifications.filter((c) => !c.featured);
 
 function CredentialCard({ credential: c }: { credential: (typeof certifications)[number] }) {
+  const seal = <Seal seed={c.href} text={`${c.issuer.toUpperCase()} · ${c.date.toUpperCase()} · `} />;
+  const heading = (
+    <>
+      <p className="mono cert__issuer">{c.issuer} · Issued {c.date}</p>
+      <h3 id={`${c.id}-h`}><TitleLink href={c.href}>{c.title}</TitleLink></h3>
+    </>
+  );
   return (
     <article id={c.id} className={`cert${c.featured ? ' cert--featured' : ''}`} aria-labelledby={`${c.id}-h`}>
-      <Seal seed={c.href} text={`${c.issuer.toUpperCase()} · ${c.date.toUpperCase()} · `} />
-      <div className="cert__copy">
-        {c.featured && <p className="mono cert__feat">Featured</p>}
-        <p className="mono cert__issuer">{c.issuer} · Issued {c.date}</p>
-        <h3 id={`${c.id}-h`}><Resolve text={c.title} onView /></h3>
-        {c.body && <p>{c.body}</p>}
-        <Ext href={c.href}>View credential</Ext>
-      </div>
+      {c.featured ? (
+        <>
+          {seal}
+          <div className="cert__copy">
+            <p className="mono cert__feat">Featured</p>
+            {heading}
+            {c.body && <p>{c.body}</p>}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="cert__top">
+            {seal}
+            <div className="cert__copy">{heading}</div>
+          </div>
+          {c.body && <p>{c.body}</p>}
+        </>
+      )}
     </article>
   );
 }

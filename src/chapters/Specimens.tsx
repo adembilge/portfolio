@@ -1,7 +1,6 @@
-import { Resolve } from '../components/Live';
 import { lazy, type ReactNode } from 'react';
 import { projects, projectsIntro, type Project } from '../content/facts';
-import { Chapter, Ext, Figure, Stack } from '../components/Shells';
+import { Chapter, Disclosure, Ext, Figure, Stack, TitleLink } from '../components/Shells';
 const Pipeline = lazy(() => import('../instruments/Pipeline').then((module) => ({ default: module.Pipeline })));
 const CitedAnswer = lazy(() => import('../instruments/CitedAnswer').then((module) => ({ default: module.CitedAnswer })));
 
@@ -11,14 +10,13 @@ function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure:
       <header className="project__head">
         <p className="tag">Specimen {String(index + 1).padStart(2, '0')}</p>
         <h3 id={`${p.id}-h`} className="project__name">
-          <Resolve text={p.name} onView />
+          <TitleLink href={p.links[p.links.length - 1].href}>{p.name}</TitleLink>
         </h3>
         <p className="project__line">{p.line}</p>
         <p className="project__desc">{p.description}</p>
-        {p.overview && <p className="project__desc">{p.overview}</p>}
         <Stack items={p.stack} />
         <p className="project__links">
-          {p.links.map((l) => (
+          {p.links.filter((l) => l.label === 'Repository').map((l) => (
             <Ext key={l.href} href={l.href}>
               {l.label}
             </Ext>
@@ -27,19 +25,21 @@ function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure:
       </header>
       <div className="project__figure">{figure}</div>
       <div className="project__inside">
-        <p className="tag">Inside {p.name}</p>
-        <div className="project__sections">
-          {p.sections.map((s, i) => (
-            <section key={s.title} className="project__section">
-              <h4>
-                <span className="mono">{String(i + 1).padStart(2, '0')}</span> <Resolve text={s.title} onView />
-              </h4>
-              {s.body.map((b, k) => (
-                <p key={k}>{b}</p>
-              ))}
-            </section>
-          ))}
-        </div>
+        <Disclosure label={`Inside ${p.name}`}>
+          {p.overview && <p className="project__overview">{p.overview}</p>}
+          <div className="project__sections">
+            {p.sections.map((s, i) => (
+              <section key={s.title} className="project__section">
+                <h4>
+                  <span className="mono">{String(i + 1).padStart(2, '0')}</span> {s.title}
+                </h4>
+                {s.body.map((b, k) => (
+                  <p key={k}>{b}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+        </Disclosure>
       </div>
     </article>
   );
@@ -53,7 +53,7 @@ export function Specimens() {
         p={practicamia}
         index={0}
         figure={
-          <Figure id={practicamia.figure} caption="Pick a question and follow it through the agent: language check, topic routing, hybrid search, then an answer whose citations are checked. The runs are scripted samples of the workflow.">
+          <Figure id={practicamia.figure} caption="Pick a question and follow it through the agent: language check, topic routing, hybrid search, then an answer whose citations are checked.">
             {() => <CitedAnswer />}
           </Figure>
         }

@@ -62,7 +62,7 @@
 }
 
 .rail__backgrounds {
-  font: 10.5px var(--mono);
+  font: 12px var(--mono);
   min-height: 26px;
   text-align: left;
   color: var(--ink-2);

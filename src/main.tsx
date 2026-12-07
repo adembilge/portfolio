@@ -27,4 +27,3 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
-import './styles/prose.css';

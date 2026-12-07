@@ -1,16 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { about, headline, languages, person } from '../content/facts';
+import { about, contact, headline, languages, person } from '../content/facts';
 import { RidgeName } from '../components/RidgeName';
 import { Chapter } from '../components/Shells';
 import { CountUp, Resolve } from '../components/Live';
 import { MilanClock } from '../components/MilanClock';
 import { useInView, useReducedMotion } from '../lib/hooks';
 import { projectRoute, totalKm } from '../lib/geo';
-import { go, useSite } from '../site';
+import { go } from '../site';
 
 export function Cover() {
   const { role } = person;
-  const { setCv } = useSite();
 
   return (
     <section id="cover" className="cover" aria-labelledby="cover-name" data-stop>
@@ -18,7 +17,6 @@ export function Cover() {
         {person.name} — {role}
       </h1>
       <div className="cover__art"><RidgeName /></div>
-      <p className="cover__kicker tag">Weak Signals</p>
       <div className="cover__side">
         <img className="cover__portrait" src={`${import.meta.env.BASE_URL}adem-bilge-portrait.jpg`} alt={`Portrait of ${person.short}`} width={1254} height={1254} decoding="async" />
         <div className="cover__foot">
@@ -27,7 +25,8 @@ export function Cover() {
           <p className="cover__tagline">{person.coverIntro}</p>
           <div className="cover__actions">
             <button className="cover__cue mono" onClick={() => go('author')}>scroll to resolve ↓</button>
-            <button className="chip" onClick={() => { setCv(true); window.scrollTo(0, 0); }}>Read as CV</button>
+            <a className="chip chip--solid" href={contact.cv} download>Download CV</a>
+            <button className="chip" onClick={() => go('transmit')}>Contact</button>
           </div>
         </div>
       </div>

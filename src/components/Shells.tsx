@@ -67,7 +67,7 @@ export function Figure({
     <figure ref={ref} id={`fig-${id}`} className={`figure ${dark ? 'figure--dark' : ''} ${className}`} data-signal data-stop aria-labelledby={`fig-${id}-title`}>
       <header className="figure__tag">
         <span className="figure__num">Fig. {id}</span>
-        <h3 id={`fig-${id}-title`} className="figure__title"><Resolve text={f.title} onView /></h3>
+        <h3 id={`fig-${id}-title`} className="figure__title">{f.title}</h3>
         <span className="figure__src">{f.source}</span>
       </header>
       <p className="figure__signal">
@@ -83,10 +83,11 @@ export function Figure({
   );
 }
 
+/** The six tools that matter most; the CV view lists the rest. */
 export function Stack({ items }: { items: string[] }) {
   return (
     <ul className="stack" aria-label="Technologies">
-      {items.map((s) => (
+      {items.slice(0, 6).map((s) => (
         <li key={s}>{s}</li>
       ))}
     </ul>
@@ -98,6 +99,17 @@ export function Ext({ href, children, className = 'link' }: { href: string; chil
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
       {children}
       <span aria-hidden="true"> ↗</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** A heading that leads to the thing it names. */
+export function TitleLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className="title-link" href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="title-link__arrow" aria-hidden="true">↗</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
@@ -122,7 +134,7 @@ export function FigLink({ id }: { id: string }) {
   if (id.startsWith('oss-')) {
     return (
       <a className="figlink figlink--sec" href={`#${id}`} aria-label={`Open-source contribution to ${id.slice(4)}`}>
-        oss
+        os
       </a>
     );
   }

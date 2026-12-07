@@ -141,7 +141,6 @@ export function Receipt() {
           <b>99.9%</b>
           <span>uptime on AWS ECS + RDS with CI/CD (≈43 min of allowed downtime in a 30-day month)</span>
         </div>
-        <p className="note">Illustrative traces of the flow · endpoints simplified</p>
       </div>
     </div>
   );

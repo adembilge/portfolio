@@ -1,7 +1,6 @@
-import { Resolve } from '../components/Live';
 import { lazy, useState } from 'react';
 import { researchIntro, sycoscience, tinysign } from '../content/facts';
-import { Chapter, Disclosure, Ext, Figure } from '../components/Shells';
+import { Chapter, Disclosure, Ext, Figure, TitleLink } from '../components/Shells';
 const Pixelate = lazy(() => import('../instruments/Pixelate').then((module) => ({ default: module.Pixelate })));
 const LeadingQuestion = lazy(() => import('../instruments/LeadingQuestion').then((module) => ({ default: module.LeadingQuestion })));
 
@@ -37,9 +36,9 @@ export function Publications() {
           </p>
           <p className="tag">{tinysign.kicker}</p>
           <h3 id="tinysign-h" className="paper__name">
-          <Resolve text={tinysign.name} onView />
+          <TitleLink href={`https://doi.org/${tinysign.doi}`}>{tinysign.name}</TitleLink>
           </h3>
-          <p className="paper__title"><Resolve text={tinysign.title} onView /></p>
+          <p className="paper__title">{tinysign.title}</p>
           <p className="paper__blurb">{tinysign.blurb}</p>
           <h4 className="paper__h">Abstract</h4>
           <p className="paper__abstract">{tinysign.abstract}</p>
@@ -74,9 +73,9 @@ export function Publications() {
             Expected publication: {sycoscience.expected}
           </p>
           <h3 id="syco-h" className="paper__name">
-          <Resolve text={sycoscience.name} onView />
+          {sycoscience.name}
           </h3>
-          <p className="paper__title"><Resolve text={sycoscience.title} onView /></p>
+          <p className="paper__title">{sycoscience.title}</p>
           {sycoscience.body.map((b, i) => (
             <p key={i}>{b}</p>
           ))}
