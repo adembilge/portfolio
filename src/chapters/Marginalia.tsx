@@ -1,4 +1,4 @@
-import { contributions, contributionsIntro } from '../content/facts';
+import { contributions, contributionsIntro, contributionsTotal } from '../content/facts';
 import { Chapter, Ext, TitleLink } from '../components/Shells';
 
 export function Marginalia() {
@@ -25,6 +25,9 @@ export function Marginalia() {
           );
         })}
       </ul>
+      <p className="mono oss__all">
+        {contributionsTotal.label} · <Ext href={contributionsTotal.href}>See all on GitHub</Ext>
+      </p>
     </Chapter>
   );
 }

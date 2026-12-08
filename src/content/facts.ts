@@ -567,7 +567,13 @@ export const certifications: {
 ];
 
 export const contributionsIntro =
-  'I use open source every day. Here’s some of what I’ve fixed and added along the way.';
+  'Fixes and features I’ve contributed to tools that other people build and use.';
+
+/** Merged pull requests outside my own repositories, as of December 2026. */
+export const contributionsTotal = {
+  label: '17 pull requests merged across 13 projects',
+  href: 'https://github.com/search?q=author%3Aadembilge+-user%3Aadembilge+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests',
+};
 
 /** Stars as of December 2026. */
 export const contributions = [
