@@ -456,14 +456,14 @@ export const skillIndex: Record<string, string[]> = {
   'Isolation Forest': ['03'],
   Jenkins: ['§ops'],
   Kubernetes: ['04'],
-  JavaScript: ['oss-pstack-claude'],
+  JavaScript: ['oss-career-ops', 'oss-pstack-claude'],
   LangChain: ['06'],
   LangGraph: ['practicamia'],
   LangSmith: ['06'],
   'LLM Evaluation': ['06'],
   Linux: ['04'],
   LLMs: ['06', '07'],
-  MCP: ['cert-linux', 'oss-skillshield'],
+  MCP: ['cert-linux'],
   'Next.js': ['cognify'],
   'OpenAI API': ['06'],
   OpenCV: ['01', 'cognify'],
@@ -472,7 +472,7 @@ export const skillIndex: Record<string, string[]> = {
   PostgreSQL: ['06', '04', 'practicamia'],
   Prometheus: ['04', 'cognify'],
   pytest: ['06'],
-  Python: ['06', '04', '01', '03', 'cognify', 'practicamia', 'oss-skillshield'],
+  Python: ['06', '04', '01', '03', 'cognify', 'practicamia', 'oss-shapash'],
   PyTorch: ['01', '02', '03'],
   RAG: ['06', 'cognify', 'practicamia'],
   Reranking: ['06'],
@@ -484,7 +484,7 @@ export const skillIndex: Record<string, string[]> = {
   Supabase: ['practicamia'],
   'Tool Calling': ['06'],
   Transformers: ['cognify'],
-  TypeScript: ['practicamia', 'oss-claude-mem', 'oss-invokeai', 'oss-mcphub', 'oss-markpad'],
+  TypeScript: ['practicamia', 'oss-claude-mem', 'oss-invokeai', 'oss-mcphub'],
   'U-Net': ['01'],
 };
 
@@ -571,18 +571,18 @@ export const contributionsIntro =
 
 /** Merged pull requests outside my own repositories, as of December 2026. */
 export const contributionsTotal = {
-  label: '17 pull requests merged across 13 projects',
+  label: '20 pull requests merged across 16 projects',
   href: 'https://github.com/search?q=author%3Aadembilge+-user%3Aadembilge+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests',
 };
 
 /** Stars as of December 2026. */
 export const contributions = [
   { id: 'oss-claude-mem', repo: 'thedotmack/claude-mem', stars: '122k', language: 'TypeScript', merged: 1, body: 'Fixed skill selection on Windows, where a difference in path casing made configured opt-outs fail.' },
+  { id: 'oss-career-ops', repo: 'career-ops-hq/career-ops', stars: '87k', language: 'JavaScript', merged: 1, body: 'Added a job scanner provider for Manatal career pages through their public API.' },
   { id: 'oss-invokeai', repo: 'invoke-ai/InvokeAI', stars: '29k', language: 'TypeScript', merged: 1, body: 'Made the canvas font family picker reachable by voice control by matching its accessible name to its visible label.' },
   { id: 'oss-pstack-claude', repo: 'michael-denyer/pstack-claude', stars: '5.3k', language: 'JavaScript', merged: 2, body: 'Stopped the PR watcher from reading a commit as clean while a job was still queued.' },
+  { id: 'oss-shapash', repo: 'MAIF/shapash', stars: '3.3k', language: 'Python', merged: 1, body: 'Fixed distribution plots that crashed or flattened when a group held a single repeated value.' },
   { id: 'oss-mcphub', repo: 'samanhappy/mcphub', stars: '2.8k', language: 'TypeScript', merged: 1, body: 'Added Skill import from a zip archive, rejecting path traversal, symlinks and oversized files.' },
-  { id: 'oss-markpad', repo: 'sftwrdotdev/Markpad', stars: '1.5k', language: 'TypeScript', merged: 1, body: 'Added a preview setting to turn off alternating table rows.' },
-  { id: 'oss-skillshield', repo: 'obielin/skillshield', stars: '330', language: 'Python', merged: 1, body: 'Extended security scanning to MCP server instructions, prompts and resources.' },
 ];
 
 export const contact = {
