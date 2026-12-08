@@ -69,7 +69,7 @@ export const roles: Role[] = [
       "Evaluated RAG accuracy, tool calls, and failure handling on 87 cases with LangSmith and pytest, achieving a 94% pass rate.",
       "Deployed the agent on AWS ECS and RDS with LangSmith tracing and CI/CD, maintaining 99.9% uptime.",
     ],
-    stack: ['Python', 'LangChain', 'OpenAI API', 'pgvector', 'FastAPI', 'AWS ECS', 'RAG', 'PostgreSQL', 'LangSmith', 'pytest', 'RDS', 'CI/CD'],
+    stack: ['Python', 'LangChain', 'OpenAI API', 'pgvector', 'FastAPI', 'AWS ECS', 'AWS RDS', 'RAG', 'PostgreSQL', 'LangSmith', 'pytest', 'CI/CD'],
     figure: '06',
   },
   {
@@ -416,7 +416,7 @@ export const competencies = [
     id: 'ops',
     name: 'Cloud & DevOps',
     body: 'I deploy services on AWS and Kubernetes, automate releases with CI/CD, and test behavior with pytest.',
-    tools: ['AWS (S3, Lambda, ECS, RDS, Bedrock, SageMaker)', 'Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'Git', 'Linux', 'pytest'],
+    tools: ['AWS (S3, Lambda, ECS, RDS)', 'Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'Git', 'Linux', 'pytest'],
   },
 ];
 
@@ -438,8 +438,6 @@ export const skillIndex: Record<string, string[]> = {
   'AWS Lambda': ['§ops'],
   'Amazon RDS': ['06'],
   'Amazon S3': ['§ops'],
-  'Amazon Bedrock': ['§ops'],
-  'Amazon SageMaker': ['§ops'],
   'CI/CD': ['06'],
   Celery: ['05'],
   Dask: ['04'],
@@ -569,7 +567,7 @@ export const certifications: {
 ];
 
 export const contributionsIntro =
-  'Merged pull requests in the six most-starred open-source projects I’ve contributed to.';
+  'I use open source every day. Here’s some of what I’ve fixed and added along the way.';
 
 /** Stars as of December 2026. */
 export const contributions = [

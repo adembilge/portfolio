@@ -31,7 +31,7 @@ export function Instruments() {
 
       <section className="az" aria-labelledby="az-h" data-signal data-stop id="index-of-terms">
         <h3 id="az-h" className="az__title">
-          Index of terms <span className="mono">numbers link to figures, os to open-source work</span>
+          Index of terms
         </h3>
         <Disclosure label="Show all terms">
           <div className="az__cols">
