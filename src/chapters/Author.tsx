@@ -1,11 +1,10 @@
-import { Fragment, useEffect, useRef } from 'react';
-import { about, contact, headline, languages, person } from '../content/facts';
+import { Fragment, useRef } from 'react';
+import { about, contact, headline, person } from '../content/facts';
 import { SignalField } from '../components/SignalField';
 import { Chapter } from '../components/Shells';
 import { CountUp } from '../components/Live';
-import { MilanClock } from '../components/MilanClock';
-import { useInView, useReducedMotion } from '../lib/hooks';
-import { projectRoute, totalKm } from '../lib/geo';
+import { Gallery } from '../components/Gallery';
+import { useInView } from '../lib/hooks';
 import { go } from '../site';
 
 export function Cover() {
@@ -87,33 +86,6 @@ function FingerprintFigure() {
   );
 }
 
-function RouteSketch() {
-  const reduced = useReducedMotion();
-  const ref = useRef<SVGSVGElement>(null);
-  const visible = useInView(ref);
-  useEffect(() => {
-    const route = ref.current;
-    if (visible && !reduced) route?.unpauseAnimations();
-    else route?.pauseAnimations();
-  }, [visible, reduced]);
-  const pts = projectRoute(220, 110, 14);
-  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  return (
-    <svg ref={ref} viewBox="0 0 220 110" className="route-sketch" aria-hidden="true">
-      <path d={d} className="route-sketch__path" />
-      {pts.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r="2.5" className="route-sketch__stop" />
-      ))}
-      {pts.filter((p, i) => pts.findIndex((q) => q.city === p.city) === i).map((p) => (
-        <text key={p.city} x={p.x + 5} y={p.y - 5}>{p.city}</text>
-      ))}
-      <circle r="3.5" className="route-sketch__dot" cx={reduced ? pts[pts.length - 1].x : undefined} cy={reduced ? pts[pts.length - 1].y : undefined}>
-        {!reduced && <animateMotion dur="9s" repeatCount="indefinite" path={d} keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" />}
-      </circle>
-    </svg>
-  );
-}
-
 export function Author() {
   return (
     <Chapter id="author" numeral="I" subject="About" intro={person.interest}>
@@ -127,30 +99,7 @@ export function Author() {
           ))}
           <p className="author__focus mono">{person.focus}</p>
         </div>
-        <aside className="author__notes" aria-label="Field notes">
-          <p className="tag">Field notes</p>
-          <div className="note-block">
-            <MilanClock />
-          </div>
-          <div className="note-block">
-            <p className="mono note-head">Works in</p>
-            <ul className="lang-mini">
-              {languages.map((l) => (
-                <li key={l.name}>
-                  <span style={{ fontWeight: 300 + l.weight * 600, opacity: 0.45 + l.weight * 0.55 }}>{l.name}</span>
-                  <i style={{ transform: `scaleX(${l.weight})` }} />
-                  <span className="mono">{l.level.split(' ·')[0]}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="note-block">
-            <p className="mono note-head">
-              Route so far · {Math.round(totalKm).toLocaleString('en-US')} km
-            </p>
-            <RouteSketch />
-          </div>
-        </aside>
+        <Gallery />
       </div>
       <div className="headline" data-signal>
         {headline.map((h) => (
