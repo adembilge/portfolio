@@ -1,35 +1,27 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { about, contact, headline, languages, person } from '../content/facts';
-import { RidgeName } from '../components/RidgeName';
+import { SignalField } from '../components/SignalField';
 import { Chapter } from '../components/Shells';
-import { CountUp, Resolve } from '../components/Live';
+import { CountUp } from '../components/Live';
 import { MilanClock } from '../components/MilanClock';
 import { useInView, useReducedMotion } from '../lib/hooks';
 import { projectRoute, totalKm } from '../lib/geo';
 import { go } from '../site';
 
 export function Cover() {
-  const { role } = person;
-
   return (
     <section id="cover" className="cover" aria-labelledby="cover-name" data-stop>
-      <h1 id="cover-name" className="sr-only">
-        {person.name} — {role}
+      <img className="cover__portrait" src={`${import.meta.env.BASE_URL}adem-bilge-cover.webp`} alt={`Portrait of ${person.short}`} width={900} height={900} decoding="async" />
+      <SignalField />
+      <h1 id="cover-name" className="cover__name">
+        {person.short.split(' ').map((word) => <Fragment key={word}><span>{word}</span> </Fragment>)}
       </h1>
-      <div className="cover__art"><RidgeName /></div>
-      <div className="cover__side">
-        <img className="cover__portrait" src={`${import.meta.env.BASE_URL}adem-bilge-portrait.jpg`} alt={`Portrait of ${person.short}`} width={1254} height={1254} decoding="async" />
-        <div className="cover__foot">
-          <p className="cover__role" aria-hidden="true"><Resolve text={role} /></p>
-          <p className="cover__where">{person.based}</p>
-          <p className="cover__tagline">{person.coverIntro}</p>
-          <div className="cover__actions">
-            <button className="cover__cue mono" onClick={() => go('author')}>scroll to resolve ↓</button>
-            <a className="chip chip--solid" href={contact.cv} download>Download CV</a>
-            <button className="chip" onClick={() => go('transmit')}>Contact</button>
-          </div>
-        </div>
+      <p className="cover__role mono">{person.role} · {person.based.split(',')[0]}</p>
+      <div className="cover__actions">
+        <a className="chip chip--solid" href={contact.cv} download>Download CV</a>
+        <button className="chip" onClick={() => go('transmit')}>Contact</button>
       </div>
+      <button className="cover__cue" onClick={() => go('author')} aria-label="Scroll to About">↓</button>
     </section>
   );
 }

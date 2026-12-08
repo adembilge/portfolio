@@ -10,8 +10,6 @@ export const person = {
   role: 'AI Engineer',
   tagline:
     'I build intelligent applications by combining machine learning and AI agents with experience in software engineering.',
-  coverIntro:
-    'I build AI agents and the software around them, from the model and its retrieval to the API and the deployment.',
   based: 'Milan, Italy',
   focus: 'AI engineering, intelligent systems & applied ML',
   statement: 'Complex systems. Clear thinking.',

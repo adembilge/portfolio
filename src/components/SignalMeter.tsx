@@ -4,7 +4,7 @@ import { person } from '../content/facts';
 import { rng } from '../lib/rng';
 
 const r = rng(42);
-const jitter = person.name.split('').map(() => r());
+const jitter = person.short.split('').map(() => r());
 
 /** Signal-to-noise of the visitor's reading: the mini name resolves as more of the CV is seen. */
 export function SignalMeter() {
@@ -29,7 +29,7 @@ export function SignalMeter() {
   return (
     <div className="meter">
       <p className="meter__name" aria-hidden="true">
-        {person.name.split('').map((ch, i) => {
+        {person.short.split('').map((ch, i) => {
           const blur = Math.max(0, (1 - read) * 4 * jitter[i] - 0.2);
           return (
             <span key={i} style={{ filter: blur > 0 ? `blur(${blur.toFixed(2)}px)` : 'none', opacity: 0.35 + read * 0.65 }}>
