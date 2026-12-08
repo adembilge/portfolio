@@ -447,7 +447,6 @@ export const skillIndex: Record<string, string[]> = {
   Docker: ['04', 'cognify', 'practicamia'],
   Elasticsearch: ['04'],
   FastAPI: ['06', 'practicamia'],
-  Go: ['oss-zanadir'],
   Git: ['§ops'],
   Grafana: ['04'],
   gRPC: ['04'],
@@ -485,7 +484,7 @@ export const skillIndex: Record<string, string[]> = {
   Supabase: ['practicamia'],
   'Tool Calling': ['06'],
   Transformers: ['cognify'],
-  TypeScript: ['practicamia', 'oss-claude-mem', 'oss-invokeai', 'oss-markpad'],
+  TypeScript: ['practicamia', 'oss-claude-mem', 'oss-invokeai', 'oss-mcphub', 'oss-markpad'],
   'U-Net': ['01'],
 };
 
@@ -575,9 +574,9 @@ export const contributions = [
   { id: 'oss-claude-mem', repo: 'thedotmack/claude-mem', stars: '122k', language: 'TypeScript', merged: 1, body: 'Fixed skill selection on Windows, where a difference in path casing made configured opt-outs fail.' },
   { id: 'oss-invokeai', repo: 'invoke-ai/InvokeAI', stars: '29k', language: 'TypeScript', merged: 1, body: 'Made the canvas font family picker reachable by voice control by matching its accessible name to its visible label.' },
   { id: 'oss-pstack-claude', repo: 'michael-denyer/pstack-claude', stars: '5.3k', language: 'JavaScript', merged: 2, body: 'Stopped the PR watcher from reading a commit as clean while a job was still queued.' },
+  { id: 'oss-mcphub', repo: 'samanhappy/mcphub', stars: '2.8k', language: 'TypeScript', merged: 1, body: 'Added Skill import from a zip archive, rejecting path traversal, symlinks and oversized files.' },
   { id: 'oss-markpad', repo: 'sftwrdotdev/Markpad', stars: '1.5k', language: 'TypeScript', merged: 1, body: 'Added a preview setting to turn off alternating table rows.' },
   { id: 'oss-skillshield', repo: 'obielin/skillshield', stars: '330', language: 'Python', merged: 1, body: 'Extended security scanning to MCP server instructions, prompts and resources.' },
-  { id: 'oss-zanadir', repo: 'MustacheCase/zanadir', stars: '190', language: 'Go', merged: 2, body: 'Taught the CI/CD scanner to recognise Terraform, OpenTofu and PowerShell linters.' },
 ];
 
 export const contact = {
