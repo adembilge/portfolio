@@ -79,12 +79,19 @@
 .constellation a .mono { margin-left: auto; }
 
 /* ---------- VII instruments ---------- */
-.skill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); align-items: start; border-top: 1px solid var(--rule-strong); padding: 22px 0; }
-.skill__name { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(2rem, 3.8vw, 3.8rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
-.skill__name .mono { display: inline-block; font-style: normal; font-weight: 400; font-size: 13px; letter-spacing: 0; background: var(--ink); color: var(--bone); padding: 2px 6px; vertical-align: middle; }
-.skill__body { margin: 0 0 10px; }
-.skill__tools { color: var(--ink-2); line-height: 1.6; margin: 0; }
-.skill:target { background: var(--paper); outline: 2px solid var(--sig); }
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.skill { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(18px, 2.2vw, 30px); background: var(--paper); border: 1px solid var(--rule-strong); border-top: 4px solid var(--ink); }
+.skill__n { color: var(--sig-ink); margin: 0 0 10px; }
+.skill__name { font-family: var(--display); font-weight: 900; font-size: clamp(1.9rem, 2.6vw, 2.8rem); line-height: 0.95; text-transform: uppercase; margin: 0 0 14px; }
+.skill__body { margin: 0; }
+.skill__tools { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; margin: 0; }
+.skill__tools li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule-strong); }
+.skill--lead { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); align-items: end; background: var(--ink); border-color: var(--ink); border-top-color: var(--sig); color: var(--bone); }
+.skill--lead .skill__n { color: var(--sig); }
+.skill--lead .skill__name { font-size: clamp(3rem, 6vw, 6rem); line-height: 0.88; }
+.skill--lead .skill__body { font-size: 1.2rem; max-width: 42ch; }
+.skill--lead .skill__tools li { font-size: 14px; padding: 7px 14px; border-color: rgba(238, 233, 223, 0.4); }
+.skill:target { outline: 2px solid var(--sig); outline-offset: 3px; }
 
 .az { margin-top: 80px; }
 .az__title, .sub-h { font-family: var(--display); font-size: clamp(2.6rem, 5vw, 4.6rem); text-transform: uppercase; line-height: 0.9; margin-bottom: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; }
@@ -194,7 +201,7 @@ details p { font-size: 0.92em; margin-top: 8px; }
 @media (max-width: 760px) {
   .constellation { grid-template-columns: 1fr; gap: 24px; }
   .constellation__lines { display: none; }
-  .oss__grid, .langs__grid, .skill { grid-template-columns: 1fr; }
+  .oss__grid, .langs__grid, .skills, .skill--lead { grid-template-columns: minmax(0, 1fr); }
   .lang + .lang { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   .cert--featured { grid-template-columns: minmax(0, 1fr); }
   .composer__row { grid-template-columns: 1fr; }

@@ -14,14 +14,17 @@ export function Instruments() {
     <Chapter id="skills" numeral="VII" title="Instruments" subject="Skills" intro={competencyIntro}>
       <div className="skills" data-signal>
         {competencies.map((c, i) => (
-          <section key={c.id} id={`comp-${c.id}`} className="skill" aria-labelledby={`comp-${c.id}-h`}>
-            <h3 id={`comp-${c.id}-h`} className="skill__name">
-              {c.name} <span className="mono">§{i + 1}</span>
-            </h3>
-            <div>
+          <section key={c.id} id={`comp-${c.id}`} className={`skill${i === 0 ? ' skill--lead' : ''}`} aria-labelledby={`comp-${c.id}-h`}>
+            <div className="skill__intro">
+              <p className="skill__n mono" aria-hidden="true">§{i + 1}</p>
+              <h3 id={`comp-${c.id}-h`} className="skill__name">{c.name}</h3>
               <p className="skill__body">{c.body}</p>
-              <p className="skill__tools mono">{c.tools.join(' · ')}</p>
             </div>
+            <ul className="skill__tools" aria-label={`${c.name} tools`}>
+              {c.tools.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
           </section>
         ))}
       </div>
