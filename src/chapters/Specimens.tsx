@@ -1,14 +1,11 @@
-import { lazy, type ReactNode } from 'react';
 import { projects, projectsIntro, type Project } from '../content/facts';
-import { Chapter, Disclosure, Ext, Figure, Stack, TitleLink } from '../components/Shells';
-const Pipeline = lazy(() => import('../instruments/Pipeline').then((module) => ({ default: module.Pipeline })));
-const CitedAnswer = lazy(() => import('../instruments/CitedAnswer').then((module) => ({ default: module.CitedAnswer })));
+import { Chapter, Disclosure, Ext, Stack, TitleLink } from '../components/Shells';
 
-function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure: ReactNode }) {
+function ProjectEntry({ p, index }: { p: Project; index: number }) {
   return (
     <article id={p.id} className={`project ${index % 2 ? 'project--flip' : ''}`} data-signal data-stop aria-labelledby={`${p.id}-h`}>
       <header className="project__head">
-        <p className="tag">Specimen {String(index + 1).padStart(2, '0')}</p>
+        <p className="tag">Project {String(index + 1).padStart(2, '0')}</p>
         <h3 id={`${p.id}-h`} className="project__name">
           <TitleLink href={p.links[p.links.length - 1].href}>{p.name}</TitleLink>
         </h3>
@@ -23,7 +20,11 @@ function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure:
           ))}
         </p>
       </header>
-      <div className="project__figure">{figure}</div>
+      <div className="project__figure">
+        <a className="project__shot" href={p.links[p.links.length - 1].href} target="_blank" rel="noopener noreferrer">
+          <img src={`${import.meta.env.BASE_URL}${p.shot.src}`} alt={p.shot.alt} width={p.shot.width} height={p.shot.height} loading="lazy" decoding="async" />
+        </a>
+      </div>
       <div className="project__inside">
         <Disclosure label={`Inside ${p.name}`}>
           {p.overview && <p className="project__overview">{p.overview}</p>}
@@ -46,27 +47,11 @@ function ProjectEntry({ p, index, figure }: { p: Project; index: number; figure:
 }
 
 export function Specimens() {
-  const [practicamia, cognify] = projects;
   return (
-    <Chapter id="specimens" numeral="III" title="Specimens" subject="Projects" intro={projectsIntro}>
-      <ProjectEntry
-        p={practicamia}
-        index={0}
-        figure={
-          <Figure id={practicamia.figure} caption="Pick a question and follow it through the agent: language check, topic routing, hybrid search, then an answer whose citations are checked.">
-            {() => <CitedAnswer />}
-          </Figure>
-        }
-      />
-      <ProjectEntry
-        p={cognify}
-        index={1}
-        figure={
-          <Figure id="05" caption={<>Upload → OCR → Summarize → Classify → Embed → Completed, then retrieval by meaning. In Cognify this runs on Celery workers with Tesseract, DistilBART, a zero-shot MNLI classifier and Sentence-BERT; here it is re-drawn so you can watch it.</>}>
-            {() => <Pipeline />}
-          </Figure>
-        }
-      />
+    <Chapter id="specimens" numeral="III" subject="Projects" intro={projectsIntro}>
+      {projects.map((p, i) => (
+        <ProjectEntry key={p.id} p={p} index={i} />
+      ))}
     </Chapter>
   );
 }

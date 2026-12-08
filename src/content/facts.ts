@@ -1,6 +1,6 @@
 // Experience and skills reflect the supplied CV. Certifications reflect the LinkedIn profile.
 
-export type FigureId = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08';
+export type FigureId = '01' | '02' | '03' | '04' | '06' | '07';
 export type ChapterId = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII';
 export type Month = `${number}-${string}`; // 'YYYY-MM'
 
@@ -11,6 +11,7 @@ export const person = {
   tagline:
     'I build intelligent applications by combining machine learning and AI agents with experience in software engineering.',
   based: 'Milan, Italy',
+  pitch: 'I build AI agents and the distributed ML systems behind them.',
   focus: 'AI engineering, intelligent systems & applied ML',
   statement: 'Complex systems. Clear thinking.',
   interest: 'I’m interested in the whole application, from how a model learns to how the software runs.',
@@ -160,7 +161,7 @@ export type Project = {
   sections: { title: string; body: string[] }[];
   stack: string[];
   links: { label: string; href: string }[];
-  figure: FigureId;
+  shot: { src: string; alt: string; width: number; height: number };
 };
 
 export const projectsIntro =
@@ -205,7 +206,7 @@ export const projects: Project[] = [
       { label: 'Repository', href: 'https://github.com/adembilge/PracticaMIA' },
       { label: 'Visit PracticaMIA', href: 'https://practicamia.onrender.com' },
     ],
-    figure: '08',
+    shot: { src: 'shots/practicamia.jpg', alt: 'PracticaMIA answering how to get SPID, with cited official sources', width: 1600, height: 2125 },
   },
   {
     id: 'cognify',
@@ -232,7 +233,7 @@ export const projects: Project[] = [
       {
         title: 'Retrieval & answers',
         body: [
-          'Cosine similarity search finds meaning across documents rather than relying only on keyword matches. In the global RAG chat, RoBERTa generates cited answers from the most relevant chunks in the vault.',
+          'Cosine similarity search finds meaning across documents rather than relying only on keyword matches. In the global RAG chat, RoBERTa extracts answers from the most relevant chunks in the vault and cites their sources.',
         ],
       },
       {
@@ -245,7 +246,7 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'Django', 'Next.js', 'Celery', 'Transformers', 'Sentence-BERT', 'Docker', 'Prometheus'],
     links: [{ label: 'Repository', href: 'https://github.com/adembilge/Cognify' }],
-    figure: '05',
+    shot: { src: 'shots/cognify.png', alt: 'The Cognify knowledge vault dashboard', width: 1908, height: 908 },
   },
 ];
 
@@ -368,16 +369,16 @@ export const education: School[] = [
   },
 ];
 
-/** Where each course visibly shows up later. Refs are figure ids or entry ids. */
+/** Where each course visibly shows up later. Refs are figure ids or project ids. */
 export const courseLinks: Record<string, string[]> = {
   'Advanced AI Techniques': ['07'],
   'Computing Platforms for AI': ['04'],
-  'Engineering AI-Enabled Software Systems': ['06', '05'],
-  'Software Engineering 2': ['05', '06'],
+  'Engineering AI-Enabled Software Systems': ['06', 'cognify'],
+  'Software Engineering 2': ['cognify', '06'],
   'From LLMs to Agentic AI': ['06', '07'],
   'Algorithms and Data Structures': ['03'],
-  'Software Engineering': ['05'],
-  Databases: ['05', '06'],
+  'Software Engineering': ['cognify'],
+  Databases: ['cognify', '06'],
   'Deep Learning': ['01', '02'],
   'Machine Learning': ['03', '01'],
   'Computer Vision': ['02', '01'],
@@ -427,10 +428,10 @@ export const skillGroups = competencies.map(({ name, tools }) => ({ name, items:
 
 /**
  * Back-of-book index: term -> where the evidence is.
- * Refs are figure ids ('04'), entry ids ('cert-linux') or a competency id ('§ai') when the site lists the skill without a specific project.
+ * Refs are figure ids ('04'), entry ids ('cert-linux', 'cognify') or a competency id ('§ai') when the site lists the skill without a specific project.
  */
 export const skillIndex: Record<string, string[]> = {
-  'AI Agents': ['06', '07', '08'],
+  'AI Agents': ['06', '07', 'practicamia'],
   'Apache Kafka': ['04'],
   AWS: ['§ops'],
   Autoencoder: ['03'],
@@ -439,52 +440,52 @@ export const skillIndex: Record<string, string[]> = {
   'Amazon RDS': ['06'],
   'Amazon S3': ['§ops'],
   'CI/CD': ['06'],
-  Celery: ['05'],
+  Celery: ['cognify'],
   Dask: ['04'],
-  Django: ['05'],
+  Django: ['cognify'],
   'Dice loss': ['01'],
-  Docker: ['04', '05', '08'],
+  Docker: ['04', 'cognify', 'practicamia'],
   Elasticsearch: ['04'],
-  FastAPI: ['06', '08'],
+  FastAPI: ['06', 'practicamia'],
   Go: ['oss-zanadir'],
   Git: ['§ops'],
   Grafana: ['04'],
   gRPC: ['04'],
   Helm: ['04'],
-  'Hybrid Search': ['06', '08'],
+  'Hybrid Search': ['06', 'practicamia'],
   I3D: ['02'],
   'Isolation Forest': ['03'],
   Jenkins: ['§ops'],
   Kubernetes: ['04'],
   JavaScript: ['oss-pstack-claude'],
   LangChain: ['06'],
-  LangGraph: ['08'],
+  LangGraph: ['practicamia'],
   LangSmith: ['06'],
   'LLM Evaluation': ['06'],
   Linux: ['04'],
   LLMs: ['06', '07'],
   MCP: ['cert-linux', 'oss-skillshield'],
-  'Next.js': ['05'],
+  'Next.js': ['cognify'],
   'OpenAI API': ['06'],
-  OpenCV: ['01', '05'],
+  OpenCV: ['01', 'cognify'],
   Pandas: ['03'],
-  pgvector: ['06', '08'],
-  PostgreSQL: ['06', '04', '08'],
-  Prometheus: ['04', '05'],
+  pgvector: ['06', 'practicamia'],
+  PostgreSQL: ['06', '04', 'practicamia'],
+  Prometheus: ['04', 'cognify'],
   pytest: ['06'],
-  Python: ['06', '04', '01', '03', '05', '08', 'oss-skillshield'],
+  Python: ['06', '04', '01', '03', 'cognify', 'practicamia', 'oss-skillshield'],
   PyTorch: ['01', '02', '03'],
-  RAG: ['06', '05', '08'],
+  RAG: ['06', 'cognify', 'practicamia'],
   Reranking: ['06'],
-  React: ['08'],
-  'REST APIs': ['06', '05'],
-  'Sentence-BERT': ['05'],
+  React: ['practicamia'],
+  'REST APIs': ['06', 'cognify'],
+  'Sentence-BERT': ['cognify'],
   SQL: ['06', '04'],
   'Super-resolution': ['02'],
-  Supabase: ['08'],
+  Supabase: ['practicamia'],
   'Tool Calling': ['06'],
-  Transformers: ['05'],
-  TypeScript: ['08', 'oss-claude-mem', 'oss-markpad', 'oss-bokuchi'],
+  Transformers: ['cognify'],
+  TypeScript: ['practicamia', 'oss-claude-mem', 'oss-invokeai', 'oss-markpad'],
   'U-Net': ['01'],
 };
 
@@ -572,11 +573,11 @@ export const contributionsIntro =
 /** Stars as of December 2026. */
 export const contributions = [
   { id: 'oss-claude-mem', repo: 'thedotmack/claude-mem', stars: '122k', language: 'TypeScript', merged: 1, body: 'Fixed skill selection on Windows, where a difference in path casing made configured opt-outs fail.' },
+  { id: 'oss-invokeai', repo: 'invoke-ai/InvokeAI', stars: '29k', language: 'TypeScript', merged: 1, body: 'Made the canvas font family picker reachable by voice control by matching its accessible name to its visible label.' },
   { id: 'oss-pstack-claude', repo: 'michael-denyer/pstack-claude', stars: '5.3k', language: 'JavaScript', merged: 2, body: 'Stopped the PR watcher from reading a commit as clean while a job was still queued.' },
   { id: 'oss-markpad', repo: 'sftwrdotdev/Markpad', stars: '1.5k', language: 'TypeScript', merged: 1, body: 'Added a preview setting to turn off alternating table rows.' },
   { id: 'oss-skillshield', repo: 'obielin/skillshield', stars: '330', language: 'Python', merged: 1, body: 'Extended security scanning to MCP server instructions, prompts and resources.' },
   { id: 'oss-zanadir', repo: 'MustacheCase/zanadir', stars: '190', language: 'Go', merged: 2, body: 'Taught the CI/CD scanner to recognise Terraform, OpenTofu and PowerShell linters.' },
-  { id: 'oss-bokuchi', repo: 'Bokuchi-Editor/bokuchi', stars: '140', language: 'TypeScript', merged: 1, body: 'Removed the save prompt when closing an empty, unsaved tab.' },
 ];
 
 export const contact = {
@@ -608,22 +609,19 @@ export const figures: FigureMeta[] = [
   { id: '02', title: 'Sixteen pixels', source: 'Tinysign', chapter: 'V', year: 2024, entry: 'tinysign', signal: 'a sign in a 16-pixel video' },
   { id: '03', title: 'The odd packet', source: 'ULAK · SD-WAN', chapter: 'II', year: 2020, entry: 'ulak', signal: 'one packet that does not belong' },
   { id: '04', title: '600 TB', source: 'HAVELSAN · EyeMiner', chapter: 'II', year: 2023, entry: 'havelsan-swe', signal: 'a haystack of video' },
-  // Project years come from the GitHub repo creation dates; the site lists none.
-  { id: '05', title: 'Vault', source: 'Cognify', chapter: 'III', year: 2026, entry: 'cognify', signal: 'a scanned page' },
   { id: '06', title: 'You’re booked.', source: 'Entervia', chapter: 'II', year: 2025, entry: 'entervia', signal: 'a question that must end in a real booking' },
   { id: '07', title: 'The leading question', source: 'Sycoscience', chapter: 'V', year: 2026, entry: 'sycoscience', signal: 'a prompt that wants an answer' },
-  { id: '08', title: 'Cite or say so', source: 'PracticaMIA', chapter: 'III', year: 2026, entry: 'practicamia', signal: 'a question with an official answer somewhere' },
 ];
 
-export const chapters: { id: ChapterId; title: string; subject: string; anchor: string }[] = [
-  { id: 'I', title: 'The Author', subject: 'About', anchor: 'author' },
-  { id: 'II', title: 'Field Work', subject: 'Experience', anchor: 'field-work' },
-  { id: 'III', title: 'Specimens', subject: 'Projects', anchor: 'specimens' },
-  { id: 'IV', title: 'Marginalia', subject: 'Open Source', anchor: 'open-source' },
-  { id: 'V', title: 'Publications', subject: 'Research', anchor: 'publications' },
-  { id: 'VI', title: 'Schooling', subject: 'Education', anchor: 'schooling' },
-  { id: 'VII', title: 'Instruments', subject: 'Skills', anchor: 'skills' },
-  { id: 'VIII', title: 'Further Study', subject: 'Certifications', anchor: 'certifications' },
+export const chapters: { id: ChapterId; subject: string; anchor: string }[] = [
+  { id: 'I', subject: 'About', anchor: 'author' },
+  { id: 'II', subject: 'Experience', anchor: 'field-work' },
+  { id: 'III', subject: 'Projects', anchor: 'specimens' },
+  { id: 'IV', subject: 'Open Source', anchor: 'open-source' },
+  { id: 'V', subject: 'Research', anchor: 'publications' },
+  { id: 'VI', subject: 'Education', anchor: 'schooling' },
+  { id: 'VII', subject: 'Skills', anchor: 'skills' },
+  { id: 'VIII', subject: 'Certifications', anchor: 'certifications' },
 ];
 
 export const figureById = Object.fromEntries(figures.map((f) => [f.id, f])) as Record<FigureId, FigureMeta>;

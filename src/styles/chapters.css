@@ -15,6 +15,7 @@
 .cover__name { font-family: var(--display); font-size: min(19cqw, 24svh); line-height: 0.86; text-transform: uppercase; white-space: nowrap; }
 .cover__name--particles { color: transparent; user-select: none; }
 .cover__role { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.34em; }
+.cover__pitch { margin: 0; max-width: 44ch; font-size: clamp(1.15rem, 2vw, 1.6rem); font-style: italic; line-height: 1.25; }
 .cover__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .cover__actions .chip { font-size: 13px; text-decoration: none; padding: 9px 18px; border-color: rgba(238, 233, 223, 0.45); }
 .cover__actions .chip:hover { background: var(--bone); color: var(--ink); }

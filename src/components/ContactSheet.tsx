@@ -48,8 +48,8 @@ export function ContactSheet() {
                 <span className="frame__roman">{chapter.id}</span>
               </span>
               <span className="frame__cap">
-                <b>Chapter {chapter.id} · {chapter.title}</b>
-                <span className="mono">{chapter.subject}</span>
+                <b>{chapter.subject}</b>
+                <span className="mono">Chapter {chapter.id}</span>
               </span>
             </button>
           ))}

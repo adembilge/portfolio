@@ -39,7 +39,7 @@ function CredentialCard({ credential: c }: { credential: (typeof certifications)
 
 export function FurtherStudy() {
   return (
-    <Chapter id="certifications" numeral="VIII" title="Further Study" subject="Certifications" intro={certificationsIntro}>
+    <Chapter id="certifications" numeral="VIII" subject="Certifications" intro={certificationsIntro}>
       <div className="certs" data-signal>
         <CredentialCard credential={featured} />
         <ul className="certs__gallery" aria-label="More certifications">

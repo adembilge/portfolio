@@ -13,6 +13,10 @@
 .project__desc { font-size: 1rem; }
 .project__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; font-family: var(--mono); font-size: 13px; }
 .project__inside { grid-column: 1 / -1; }
+.project__shot { display: block; border: 1px solid var(--ink); }
+.project__shot img { display: block; width: 100%; height: auto; }
+/* A tall page capture: show its top only. */
+#practicamia .project__shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .project__inside .disclosure { margin-top: 0; }
 .project__overview { max-width: 70ch; margin-bottom: 20px; }
 .project__sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px var(--gutter); font-size: 0.92em; line-height: 1.45; }

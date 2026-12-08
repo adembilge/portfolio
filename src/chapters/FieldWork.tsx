@@ -13,7 +13,7 @@ const byId = Object.fromEntries(roles.map((r) => [r.id, r]));
 
 export function FieldWork() {
   return (
-    <Chapter id="field-work" numeral="II" title="Field Work" subject="Experience" intro={experienceIntro}>
+    <Chapter id="field-work" numeral="II" subject="Experience" intro={experienceIntro}>
       <CareerRuler />
       <RoleEntry
         role={byId.entervia}

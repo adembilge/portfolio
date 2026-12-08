@@ -1,12 +1,11 @@
 import { Suspense, useRef, type ReactNode } from 'react';
-import { competencies, figureById, type ChapterId, type FigureId } from '../content/facts';
+import { competencies, figureById, projects, type ChapterId, type FigureId } from '../content/facts';
 import { useInView } from '../lib/hooks';
 import { Resolve } from './Live';
 
 export function Chapter({
   id,
   numeral,
-  title,
   subject,
   intro,
   dark = false,
@@ -14,7 +13,6 @@ export function Chapter({
 }: {
   id: string;
   numeral: ChapterId;
-  title: string;
   subject: string;
   intro?: string;
   dark?: boolean;
@@ -26,8 +24,8 @@ export function Chapter({
     <section id={id} className={`chapter ${dark ? 'chapter--dark' : ''}`} aria-labelledby={`${id}-title`} data-stop>
       <header className={`chapter__head${seen ? ' chapter__head--seen' : ''}`} data-signal>
         <span className="chapter__numeral" aria-hidden="true">{numeral}</span>
-        <p className="tag">Chapter {numeral} — {subject}</p>
-        <h2 ref={heading} id={`${id}-title`} className="chapter__title"><Resolve text={title} onView /></h2>
+        <p className="tag">Chapter {numeral}</p>
+        <h2 ref={heading} id={`${id}-title`} className="chapter__title"><Resolve text={subject} onView /></h2>
         {intro && <p className="chapter__intro">{intro}</p>}
       </header>
       {children}
@@ -128,6 +126,14 @@ export function FigLink({ id }: { id: string }) {
     return (
       <a className="figlink figlink--sec" href={`#comp-${id.slice(1)}`} aria-label={`Listed in competency ${competencies[comp].name}`}>
         §{comp + 1}
+      </a>
+    );
+  }
+  const project = projects.find((p) => p.id === id);
+  if (project) {
+    return (
+      <a className="figlink figlink--sec" href={`#${id}`} aria-label={`Project ${project.name}`}>
+        {project.name}
       </a>
     );
   }

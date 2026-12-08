@@ -1,11 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { courseLinks, education, figures } from '../content/facts';
+import { courseLinks, education, figures, projects } from '../content/facts';
 
 const courses = Array.from(
   education
     .flatMap((e) => e.coursework.map((c) => ({ c, school: e.id === 'polimi' ? 'PoliMi' : e.id === 'hacettepe' ? 'Hacettepe' : 'Erasmus' })))
     .reduce((m, { c, school }) => m.set(c, [...(m.get(c) ?? []), school]), new Map<string, string[]>()),
 );
+
+const targets = [
+  ...figures.map((f) => ({ id: f.id as string, href: `#fig-${f.id}`, num: f.id as string, title: f.title, source: f.source })),
+  ...projects.map((p) => ({ id: p.id, href: `#${p.id}`, num: '↗', title: p.name, source: 'Project' })),
+];
+const named = (id: string) => projects.find((p) => p.id === id)?.name ?? `figure ${id}`;
 
 type Line = { x1: number; y1: number; x2: number; y2: number };
 
@@ -53,7 +59,7 @@ export function Constellation() {
                 <span className="mono">{schools.join(' · ')}</span>
               </button>
               <span id={`cl-${c.replace(/\W/g, '')}`} className="sr-only">
-                Shows up later in figure {(courseLinks[c] ?? []).join(' and ')}
+                Shows up later in {(courseLinks[c] ?? []).map(named).join(' and ')}
               </span>
             </li>
           ))}
@@ -62,11 +68,11 @@ export function Constellation() {
       <div className="constellation__col constellation__col--figs">
         <p className="tag">…shows up later in</p>
         <ul>
-          {figures.map((f) => (
-            <li key={f.id}>
-              <a href={`#fig-${f.id}`} data-fig={f.id} className={links.includes(f.id) ? 'is-on' : ''}>
-                <span className="figure__num">{f.id}</span> {f.title}
-                <span className="mono">{f.source}</span>
+          {targets.map((t) => (
+            <li key={t.id}>
+              <a href={t.href} data-fig={t.id} className={links.includes(t.id) ? 'is-on' : ''}>
+                <span className="figure__num">{t.num}</span> {t.title}
+                <span className="mono">{t.source}</span>
               </a>
             </li>
           ))}

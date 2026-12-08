@@ -3,7 +3,7 @@ import { Chapter, Ext, TitleLink } from '../components/Shells';
 
 export function Marginalia() {
   return (
-    <Chapter id="open-source" numeral="IV" title="Marginalia" subject="Open Source" intro={contributionsIntro}>
+    <Chapter id="open-source" numeral="IV" subject="Open Source" intro={contributionsIntro}>
       <ul className="oss__grid" data-signal>
         {contributions.map((c) => {
           const [owner, name] = c.repo.split('/');

@@ -26,7 +26,7 @@ function CopyDoi() {
 
 export function Publications() {
   return (
-    <Chapter id="publications" numeral="V" title="Publications" subject="Research" intro={researchIntro}>
+    <Chapter id="publications" numeral="V" subject="Research" intro={researchIntro}>
       <article id="tinysign" className="paper" data-signal data-stop aria-labelledby="tinysign-h">
         <div className="paper__offprint">
           <p className="paper__journal mono">

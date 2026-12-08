@@ -11,7 +11,7 @@ const terms = Object.keys(skillIndex).sort((a, b) => a.localeCompare(b, 'en', { 
 const letters = Array.from(new Set(terms.map((t) => t[0].toUpperCase())));
 export function Instruments() {
   return (
-    <Chapter id="skills" numeral="VII" title="Instruments" subject="Skills" intro={competencyIntro}>
+    <Chapter id="skills" numeral="VII" subject="Skills" intro={competencyIntro}>
       <div className="skills" data-signal>
         {competencies.map((c, i) => (
           <section key={c.id} id={`comp-${c.id}`} className={`skill${i === 0 ? ' skill--lead' : ''}`} aria-labelledby={`comp-${c.id}-h`}>
