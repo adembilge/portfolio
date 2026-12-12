@@ -141,7 +141,7 @@ export function Throughput({ visible }: { visible: boolean }) {
 
   return (
     <div className="throughput">
-      <canvas ref={ref} role="img" aria-label="600 terabytes split across 400 Dask workers; requests flow through Kafka partitions to a 320-node grid at the real rate of 300,000 a day." />
+      <canvas ref={ref} role="img" aria-label="600 terabytes split across 400 Dask workers; requests flow through Kafka partitions to a 320-node grid at the real rate of 200,000 a day." />
       <div className="throughput__row">
         <div className="readout">
           <b className="tabular">{reduced ? 600 : tb} TB</b>
@@ -149,7 +149,7 @@ export function Throughput({ visible }: { visible: boolean }) {
         </div>
         <div className="readout">
           <b><RequestCounter active={visible} /></b>
-          <span>simulated requests since you arrived, using 300K/day (≈{EYEMINER_PER_SEC.toFixed(2)} per second). Each white square is one.</span>
+          <span>simulated requests since you arrived, using 200K/day (≈{EYEMINER_PER_SEC.toFixed(2)} per second). Each white square is one.</span>
         </div>
       </div>
     </div>

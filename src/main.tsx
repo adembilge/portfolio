@@ -21,9 +21,23 @@ import { fullMotion } from './lib/hooks';
 
 if (fullMotion) document.documentElement.dataset.motion = 'full';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+/**
+ * Render once the display and text fonts are ready, so headings do not first paint in a wide fallback
+ * (Arial Narrow is often missing on Windows) and then snap narrower. Capped so a slow network never blocks the page.
+ */
+const FONT_WAIT_MS = 1000;
+const fontsReady = Promise.all(
+  ['900 40px "Big Shoulders Display"', '700 21px "Big Shoulders Display"', '400 13px "IBM Plex Mono"', '16px "Newsreader Variable"'].map((f) =>
+    document.fonts.load(f).catch(() => undefined),
+  ),
 );
+const timeout = new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS));
+
+void Promise.race([fontsReady, timeout]).then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+});
 

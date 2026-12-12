@@ -22,10 +22,10 @@ export function CountUp({ value, decimals = 0, duration = 1.4 }: { value: number
   );
 }
 
-export const EYEMINER_PER_SEC = 300_000 / 86_400;
+export const EYEMINER_PER_SEC = 200_000 / 86_400;
 const arrived = performance.now();
 
-/** Requests EyeMiner would have taken since the visitor arrived, at the real 300K/day rate. */
+/** Requests EyeMiner would have taken since the visitor arrived, at the real 200K/day rate. */
 export function RequestCounter({ active }: { active: boolean }) {
   const [n, setN] = useState(requestCount);
   useEffect(() => {

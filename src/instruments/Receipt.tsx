@@ -92,7 +92,7 @@ export function Receipt() {
       </div>
       <div className="receipt" aria-label="Receipt of what the agent did">
         <p className="receipt__head">
-          ENTERVIA · SUPPORT AGENT
+          NOMADIGY · SUPPORT AGENT
           <br />
           TRACE {stamp}
         </p>
